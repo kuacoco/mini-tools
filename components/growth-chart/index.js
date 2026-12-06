@@ -1,7 +1,9 @@
 const { drawGrowthChart, geometry } = require('../../utils/growth-chart-draw')
 Component({
+  behaviors: [require('../../utils/theme-behavior')(Behavior)],
   properties: { model: { type: Object, value: null, observer() { this.scheduleDraw() } } },
   data: { selected: null, error: '' },
+  observers: { theme() { this.scheduleDraw() } },
   lifetimes: {
     ready() { this._ready = true; this.scheduleDraw() },
     detached() { this._ready = false; this._drawVersion = (this._drawVersion || 0) + 1 },
@@ -23,7 +25,7 @@ Component({
             canvas.width = info.width * ratio; canvas.height = info.height * ratio
             const ctx = canvas.getContext('2d'); ctx.scale(ratio, ratio)
             this._drawing = { ctx, width: info.width, height: info.height }
-            drawGrowthChart(ctx, this.properties.model, info.width, info.height)
+            drawGrowthChart(ctx, this.properties.model, info.width, info.height, -1, this.data.theme)
           } catch (_) { this.setData({ error: '曲线暂未绘制成功' }) }
         })
       })
@@ -36,7 +38,7 @@ Component({
       let index = 0
       model.points.forEach((p, i) => { if (Math.abs(g.x(p.x) - touch.x) < Math.abs(g.x(model.points[index].x) - touch.x)) index = i })
       this.setData({ selected: model.points[index] })
-      drawGrowthChart(ctx, model, width, height, index)
+      drawGrowthChart(ctx, model, width, height, index, this.data.theme)
     },
   },
 })

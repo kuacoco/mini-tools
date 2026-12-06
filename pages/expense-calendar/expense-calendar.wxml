@@ -1,4 +1,6 @@
-<navigation-bar title="消费日历" home-url="/pages/index/index" background="#f7f5ff" color="#30314a" />
+<page-meta page-style="{{themeStyle}}" />
+<wxs src="../../utils/theme-style.wxs" module="themeDisplay" />
+<navigation-bar title="消费日历" home-url="/pages/index/index" background="var(--theme-bg-f7f5ff,#f7f5ff)" color="var(--theme-ink-30314a,#30314a)" />
 <page-loader label="消费日历" ready="{{ pageReady }}" />
 
 <view class="spending-calendar-page">
@@ -20,7 +22,7 @@
 
 				<view class="month-navigation">
 					<view class="month-switch" bindtap="onPrevMonth">
-						<image class="month-switch-icon" src="/pages/statics/arrow-left.svg" mode="aspectFit" />
+						<image class="month-switch-icon" src="{{themeDisplay.icon('/pages/statics/arrow-left.svg', theme)}}" mode="aspectFit" />
 					</view>
 					<picker mode="date" fields="month" value="{{ monthKey }}" bindchange="onMonthChange">
 						<view class="month-picker">
@@ -29,7 +31,7 @@
 						</view>
 					</picker>
 					<view class="month-switch" bindtap="onNextMonth">
-						<image class="month-switch-icon" src="/pages/statics/arrow-right.svg" mode="aspectFit" />
+						<image class="month-switch-icon" src="{{themeDisplay.icon('/pages/statics/arrow-right.svg', theme)}}" mode="aspectFit" />
 					</view>
 				</view>
 

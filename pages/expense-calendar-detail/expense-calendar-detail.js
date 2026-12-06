@@ -1,3 +1,4 @@
+const { themedPage } = require('../../utils/theme')
 const { fetchFeideeTransactions } = require('../../utils/budget-storage')
 const { formatAmount } = require('../../utils/amount-expression')
 const { isPrivilegedUser } = require('../../utils/privileged-user')
@@ -34,7 +35,7 @@ function groupTransactions(transactions) {
   }))
 }
 
-Page({
+Page(themedPage({
   data: {
     date: '',
     dateTitle: '',
@@ -98,4 +99,4 @@ Page({
       if (requestId === this._requestId) this.setData({ isLoading: false, pageReady: true })
     }
   },
-})
+}))

@@ -1,0 +1,92 @@
+// Shared theme state. Only the display preference is stored; never account data.
+const tokens = require('./theme-tokens')
+const STORAGE_KEY = 'mini-tools-theme-mode'
+const MODES = ['system', 'light', 'dark']
+const LABELS = ['跟随系统', '日间', '夜间']
+let initialized = false
+let mode = 'system'
+let systemTheme = 'light'
+const listeners = new Set()
+let cached
+
+function readSystemTheme() {
+  try {
+    const info = wx.getAppBaseInfo && wx.getAppBaseInfo()
+    if (info && (info.theme === 'dark' || info.theme === 'light')) return info.theme
+  } catch (_) {}
+  try { return wx.getSystemInfoSync().theme === 'dark' ? 'dark' : 'light' } catch (_) { return 'light' }
+}
+function initTheme() {
+  if (initialized || typeof wx === 'undefined') return
+  initialized = true
+  try { const stored = wx.getStorageSync(STORAGE_KEY); if (MODES.includes(stored)) mode = stored } catch (_) {}
+  systemTheme = readSystemTheme()
+  if (typeof wx.onThemeChange === 'function') wx.onThemeChange(event => {
+    systemTheme = event.theme === 'dark' ? 'dark' : 'light'
+    publish()
+  })
+}
+function state() {
+  initTheme()
+  const theme = mode === 'system' ? systemTheme : mode
+  if (!cached || cached.theme !== theme || cached.themeMode !== mode) {
+    const index = theme === 'dark' ? 1 : 0
+    const themeStyle = Object.keys(tokens).map(key => `--${key}:${tokens[key][index]}`).join(';')
+      + `;background-color:${theme === 'dark' ? '#17151f' : '#f7f5ff'};color:${theme === 'dark' ? '#eeeaf5' : '#30314a'}`
+    cached = { theme, themeMode: mode, themeModeIndex: MODES.indexOf(mode), themeModeLabel: LABELS[MODES.indexOf(mode)], themeStyle }
+  }
+  return cached
+}
+function applyNativeTheme() {
+  if (typeof wx === 'undefined') return
+  const dark = state().theme === 'dark'
+  if (typeof wx.setNavigationBarColor === 'function') wx.setNavigationBarColor({ frontColor: dark ? '#ffffff' : '#000000', backgroundColor: dark ? '#17151f' : '#f7f5ff' })
+  if (typeof wx.setBackgroundColor === 'function') wx.setBackgroundColor({ backgroundColor: dark ? '#17151f' : '#f7f5ff', backgroundColorTop: dark ? '#17151f' : '#f7f5ff', backgroundColorBottom: dark ? '#17151f' : '#f7f5ff' })
+  if (typeof wx.setBackgroundTextStyle === 'function') wx.setBackgroundTextStyle({ textStyle: dark ? 'light' : 'dark' })
+}
+function publish() {
+  cached = null
+  const next = state()
+  listeners.forEach(listener => listener(next))
+  applyNativeTheme()
+}
+function setThemeMode(next) {
+  if (!MODES.includes(next)) return
+  mode = next
+  try { wx.setStorageSync(STORAGE_KEY, mode) } catch (_) {}
+  systemTheme = readSystemTheme()
+  publish()
+}
+function refreshTheme() {
+  initTheme()
+  const next = readSystemTheme()
+  if (next !== systemTheme) { systemTheme = next; publish() }
+}
+function subscribe(listener) {
+  initTheme()
+  listeners.add(listener)
+  listener(state())
+  return () => listeners.delete(listener)
+}
+function themedPage(options) {
+  const { onLoad, onShow, onUnload } = options
+  return { ...options,
+    data: { ...options.data, ...state() },
+    onLoad(...args) {
+      this._unsubscribeTheme = subscribe(next => this.setData(next))
+      return onLoad && onLoad.apply(this, args)
+    },
+    onShow(...args) {
+      refreshTheme()
+      this.setData(state())
+      applyNativeTheme()
+      return onShow && onShow.apply(this, args)
+    },
+    onUnload(...args) {
+      if (this._unsubscribeTheme) this._unsubscribeTheme()
+      return onUnload && onUnload.apply(this, args)
+    },
+    onThemeModeChange(event) { setThemeMode(MODES[Number(event.detail.value)]) },
+  }
+}
+module.exports = { initTheme, state, subscribe, refreshTheme, setThemeMode, themedPage, applyNativeTheme }

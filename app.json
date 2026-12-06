@@ -22,10 +22,12 @@
     }
   },
   "window": {
-    "navigationBarTextStyle": "black",
+    "navigationBarTextStyle": "@navText",
     "navigationBarTitleText": "Weixin",
-    "navigationBarBackgroundColor": "#ffffff",
-    "navigationStyle": "custom"
+    "navigationBarBackgroundColor": "@navBackground",
+    "navigationStyle": "custom",
+    "backgroundColor": "@pageBackground",
+    "backgroundTextStyle": "@backgroundText"
   },
   "renderer": "skyline",
   "rendererOptions": {
@@ -41,5 +43,7 @@
   "lazyCodeLoading": "requiredComponents",
   "requiredPrivateInfos": [
     "getLocation"
-  ]
+  ],
+  "darkmode": true,
+  "themeLocation": "theme.json"
 }

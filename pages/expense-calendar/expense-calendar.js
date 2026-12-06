@@ -1,3 +1,4 @@
+const { themedPage } = require('../../utils/theme')
 const { fetchFeideeTransactions } = require('../../utils/budget-storage')
 const { formatAmount } = require('../../utils/amount-expression')
 const { isPrivilegedUser } = require('../../utils/privileged-user')
@@ -111,7 +112,7 @@ function isMonthKey(value) {
   return /^\d{4}-\d{2}$/.test(String(value || ''))
 }
 
-Page({
+Page(themedPage({
   data: {
     weekDays: WEEK_DAYS,
     monthKey: getMonthKey(),
@@ -211,4 +212,4 @@ Page({
       url: `/pages/expense-calendar-detail/expense-calendar-detail?date=${date}`,
     })
   },
-})
+}))

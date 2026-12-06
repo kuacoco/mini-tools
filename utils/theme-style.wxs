@@ -1,0 +1,14 @@
+// Runtime category/event colors stay unchanged in storage; only their display changes.
+function surface(value) {
+  if (!value) return value;
+  return value.replace(getRegExp('#[0-9a-fA-F]{6}|#[0-9a-fA-F]{3}', 'g'), function(color) {
+    var hex = color.slice(1).toLowerCase();
+    if (hex.length === 3) hex = hex[0]+hex[0]+hex[1]+hex[1]+hex[2]+hex[2];
+    return 'var(--theme-bg-' + hex + ',' + color + ')';
+  });
+}
+function icon(value, dark) {
+  if (!value || dark !== 'dark' || value.indexOf('/pages/statics/') !== 0) return value;
+  return value.replace('.svg', '-dark.svg');
+}
+module.exports = { surface: surface, icon: icon };

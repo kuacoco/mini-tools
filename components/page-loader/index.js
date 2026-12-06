@@ -1,4 +1,5 @@
 Component({
+  behaviors: [require('../../utils/theme-behavior')(Behavior)],
   properties: {
     label: {
       type: String,

@@ -1,9 +1,10 @@
+const { themedPage } = require('../../utils/theme')
 const storage = require('../../utils/growth-storage')
 const { getCurrentDateString } = require('../../utils/course-storage')
 const { parseDate, ageMonths, ageLabel, numberText, timeline, makeChart, referencePosition } = require('../../utils/growth-model')
 const newRequestId = () => `growth_${Date.now()}_${Math.random().toString(36).slice(2, 12)}`
 
-Page({
+Page(themedPage({
   data: {
     pageReady: false, loading: true, error: '', profiles: [], activeChild: null,
     records: [], timeline: [], visibleCount: 20, metric: 'height', range: 'recent', chart: null,
@@ -170,4 +171,4 @@ Page({
   onSource() { this.setData({ sheet: 'source', dirty: false }) },
   onCopySource() { wx.setClipboardData({ data: 'https://www.cdc.gov/growthcharts/cdc-data-files.htm' }) },
   stopTap() {},
-})
+}))

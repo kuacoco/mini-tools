@@ -1,8 +1,14 @@
+<page-meta page-style="{{themeStyle}}" />
+<wxs src="../../utils/theme-style.wxs" module="themeDisplay" />
 <navigation-bar title="小工具" back="{{false}}" />
 <scroll-view class="home-scroll" scroll-y enhanced bounces="{{ false }}" show-scrollbar="{{ false }}">
 	<view class="home-page">
 		<view class="page-glow page-glow--left"></view>
 		<view class="page-glow page-glow--right"></view>
+
+        <view class="theme-picker-row"><picker class="theme-picker" mode="selector" range="{{['跟随系统', '日间', '夜间']}}" value="{{themeModeIndex}}" bindchange="onThemeModeChange" aria-label="选择外观主题">
+            <view class="theme-picker-trigger" hover-class="theme-picker-pressed"><text>外观 · {{themeModeLabel}}</text><text aria-hidden="true">⌄</text></view>
+        </picker></view>
 
 		<view class="tool-section-intro">
 			<view class="intro-orbit intro-orbit--top"></view>
@@ -51,7 +57,7 @@
 				<view class="tool-card-head">
 					<text class="tool-title">{{ item.title }}</text>
 					<view class="tool-open">
-						<image class="tool-open-arrow" src="/pages/statics/arrow-right.svg" mode="aspectFit" />
+						<image class="tool-open-arrow" src="{{themeDisplay.icon('/pages/statics/arrow-right.svg', theme)}}" mode="aspectFit" />
 					</view>
 				</view>
 				<text class="tool-desc">{{ item.desc }}</text>

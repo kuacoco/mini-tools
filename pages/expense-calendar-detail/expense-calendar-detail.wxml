@@ -1,4 +1,6 @@
-<navigation-bar title="日消费明细" home-url="/pages/expense-calendar/expense-calendar" background="#f7f5ff" color="#30314a" />
+<page-meta page-style="{{themeStyle}}" />
+<wxs src="../../utils/theme-style.wxs" module="themeDisplay" />
+<navigation-bar title="日消费明细" home-url="/pages/expense-calendar/expense-calendar" background="var(--theme-bg-f7f5ff,#f7f5ff)" color="var(--theme-ink-30314a,#30314a)" />
 <page-loader label="日消费明细" ready="{{ pageReady }}" />
 
 <view class="day-ledger-page">

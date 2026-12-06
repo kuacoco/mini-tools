@@ -7,28 +7,28 @@ page {
 .location-page {
   flex: 1;
   min-height: 0;
-  background: linear-gradient(180deg, #f5f5f5 0%, #fff 100%);
+  background: linear-gradient(180deg, var(--theme-bg-f5f5f5,#f5f5f5) 0%, var(--theme-bg-ffffff,#fff) 100%);
   padding: 32rpx;
   box-sizing: border-box;
 }
 
 .content-card {
-  background: #fff;
+  background: var(--theme-bg-ffffff,#fff);
   border-radius: 16rpx;
   padding: 40rpx;
   margin-bottom: 32rpx;
-  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.06);
+  box-shadow: 0 4rpx 20rpx var(--theme-shadow-000000-a0_06,rgba(0, 0, 0, 0.06));
 }
 
 .label {
   font-size: 28rpx;
-  color: #999;
+  color: var(--theme-ink-999999,#999);
   margin-bottom: 12rpx;
 }
 
 .value {
   font-size: 36rpx;
-  color: #333;
+  color: var(--theme-ink-333333,#333);
   font-weight: 500;
   margin-bottom: 28rpx;
   word-break: break-all;
@@ -40,7 +40,7 @@ page {
 
 .error-msg {
   font-size: 26rpx;
-  color: #c95b51;
+  color: var(--theme-ink-c95b51,#c95b51);
   margin-bottom: 24rpx;
   padding: 0 8rpx;
 }
@@ -67,18 +67,18 @@ page {
 
 /* 主按钮：复制 */
 .btn-copy {
-  background: #c95b51;
-  color: #fff;
+  background: var(--theme-bg-c95b51,#c95b51);
+  color: var(--theme-ink-ffffff,#fff);
 }
 
 .btn-copy[disabled] {
-  background: #e0e0e0;
-  color: #999;
+  background: var(--theme-bg-e0e0e0,#e0e0e0);
+  color: var(--theme-ink-999999,#999);
 }
 
 /* 次按钮：刷新，与主按钮统一为实心风格 */
 .btn-refresh {
-  background: #f5f5f5;
-  color: #c95b51;
-  border: 2rpx solid #c95b51;
+  background: var(--theme-bg-f5f5f5,#f5f5f5);
+  color: var(--theme-ink-c95b51,#c95b51);
+  border: 2rpx solid var(--theme-line-c95b51,#c95b51);
 }

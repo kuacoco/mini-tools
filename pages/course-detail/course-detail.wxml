@@ -1,3 +1,5 @@
+<page-meta page-style="{{themeStyle}}" />
+<wxs src="../../utils/theme-style.wxs" module="themeDisplay" />
 <navigation-bar title="课程详情" />
 <page-loader label="课程详情" ready="{{ pageReady }}" />
 <view class="detail-page">
@@ -13,7 +15,7 @@
 				<text class="hero-mode">{{ isViewerMode ? '只读查看' : '持续积累' }}</text>
 			</view>
 			<view class="hero-main">
-				<view class="hero-avatar" style="background: {{ avatarColor }}">
+				<view class="hero-avatar" style="background: {{ themeDisplay.surface(avatarColor) }}">
 					<text class="hero-char">{{ firstChar }}</text>
 				</view>
 				<view class="hero-text">
@@ -38,13 +40,13 @@
 			<view class="hero-progress-wrap">
 				<view class="hero-progress-head">
 					<view class="hero-progress-title">
-						<view class="hero-progress-dot" style="background: {{ barColor }}"></view>
+						<view class="hero-progress-dot" style="background: {{ themeDisplay.surface(barColor) }}"></view>
 						<text class="hero-progress-label">课程完成进度</text>
 					</view>
 					<text class="hero-percent">{{ percentText }}</text>
 				</view>
-				<view class="progress-track" style="background: {{ trackColor }}">
-					<view class="progress-fill" style="width: {{ barWidth }}; background: {{ barColor }}"></view>
+				<view class="progress-track" style="background: {{ themeDisplay.surface(trackColor) }}">
+					<view class="progress-fill" style="width: {{ barWidth }}; background: {{ themeDisplay.surface(barColor) }}"></view>
 				</view>
 			</view>
 		</view>
@@ -86,7 +88,7 @@
 			</view>
 			<view wx:for="{{ checkinLogs }}" wx:key="id" class="log-row {{ index === checkinLogs.length - 1 ? 'log-row--last' : '' }}">
 				<view class="log-marker">
-					<view class="log-dot" style="background: {{ barColor }}">✓</view>
+					<view class="log-dot" style="background: {{ themeDisplay.surface(barColor) }}">✓</view>
 					<view wx:if="{{ index !== checkinLogs.length - 1 }}" class="log-line"></view>
 				</view>
 				<view class="log-body">

@@ -1,3 +1,5 @@
+<page-meta page-style="{{themeStyle}}" />
+<wxs src="../../utils/theme-style.wxs" module="themeDisplay" />
 <navigation-bar title="消费账单" />
 <page-loader label="消费账单" ready="{{ pageReady }}" />
 
@@ -15,7 +17,7 @@
 			</view>
 			<view class="filter-clear" bindtap="onClearCategoryFilter" aria-label="清除分类筛选">
 				<text class="filter-clear-text">清除</text>
-				<image class="filter-clear-icon" src="/pages/statics/close.svg" mode="aspectFit" />
+				<image class="filter-clear-icon" src="{{themeDisplay.icon('/pages/statics/close.svg', theme)}}" mode="aspectFit" />
 			</view>
 		</view>
 
@@ -74,7 +76,7 @@
 		<block wx:else>
 			<view wx:for="{{ sections }}" wx:key="key" wx:for-item="section" class="bill-group">
 				<view class="sheet-cat" hover-class="sheet-cat--active" hover-stay-time="80" data-key="{{ section.key }}" bindtap="onToggleCategory">
-					<view class="sheet-cat-icon" style="background-color: {{ section.catIconBg }}">
+					<view class="sheet-cat-icon" style="background-color: {{ themeDisplay.surface(section.catIconBg) }}">
 						<text class="sheet-cat-icon-text">{{ section.catInitial }}</text>
 					</view>
 					<view class="sheet-cat-mid">

@@ -1,3 +1,5 @@
+<page-meta page-style="{{themeStyle}}" />
+<wxs src="../../utils/theme-style.wxs" module="themeDisplay" />
 <navigation-bar title="分类支出" />
 <page-loader label="分类支出" ready="{{ pageReady }}" />
 
@@ -42,7 +44,7 @@
 			<view wx:for="{{ sections }}" wx:key="group_id" wx:for-item="section" class="category-group">
 					<view class="sheet-cat-shell {{ section.collapsed ? 'collapsed' : '' }}">
 						<view class="sheet-cat" data-group-id="{{ section.group_id }}" bindtap="onToggleCategory">
-							<view class="sheet-cat-icon" style="background-color: {{ section.catIconBg || '#f5f6ff' }}">
+							<view class="sheet-cat-icon" style="background-color: {{ themeDisplay.surface(section.catIconBg || '#f5f6ff') }}">
 								<text class="sheet-cat-icon-text">{{ section.catInitial || '?' }}</text>
 							</view>
 							<view class="sheet-cat-mid">

@@ -26,12 +26,12 @@
 				</view>
 				<view class="month-pager">
 					<view class="month-pager-btn" bindtap="onPagePrevMonth">
-						<image class="month-pager-arrow" src="/pages/statics/arrow-left.svg" mode="aspectFit" />
+						<image class="month-pager-arrow" src="{{themeDisplay.icon('/pages/statics/arrow-left.svg', theme)}}" mode="aspectFit" />
 						<text class="month-pager-text">上月</text>
 					</view>
 					<view class="month-pager-btn" bindtap="onPageNextMonth">
 						<text class="month-pager-text">下月</text>
-						<image class="month-pager-arrow" src="/pages/statics/arrow-right.svg" mode="aspectFit" />
+						<image class="month-pager-arrow" src="{{themeDisplay.icon('/pages/statics/arrow-right.svg', theme)}}" mode="aspectFit" />
 					</view>
 				</view>
 			</view>

@@ -1,6 +1,7 @@
+const { themedPage } = require('../../utils/theme')
 const { checkLocationPermissionAndGet } = require("../../utils/tool.js");
 
-Page({
+Page(themedPage({
   data: {
     latitude: null,
     longitude: null,
@@ -69,4 +70,4 @@ Page({
       path: '/pages/location/location',
     };
   },
-});
+}));

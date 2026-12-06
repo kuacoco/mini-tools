@@ -1,3 +1,4 @@
+const { themedPage } = require('../../utils/theme')
 const {
   getCurrentDateString,
   getCurrentMonthKey,
@@ -350,7 +351,7 @@ function splitCellsIntoWeekRows(monthKey, cells) {
   return rows
 }
 
-Page({
+Page(themedPage({
   data: {
     weekDays: WEEK_DAYS,
     todayDateString: '',
@@ -1242,4 +1243,4 @@ Page({
   },
 
   noop() { },
-})
+}))

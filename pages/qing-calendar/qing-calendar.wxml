@@ -1,3 +1,5 @@
+<page-meta page-style="{{themeStyle}}" />
+<wxs src="../../utils/theme-style.wxs" module="themeDisplay" />
 <navigation-bar title="" home-url="/pages/index/index">
 	<view slot="center" class="nav-title-trigger" bindtap="onToggleCalendarDropdown">
 		<text class="nav-title-text">青青日历</text>
@@ -16,7 +18,7 @@
 					<view class="calendar-option-head">
 						<text class="calendar-option-title">我的日历</text>
 						<view class="calendar-action toggle calendar-action--icon calendar-action--head-icon" bindtap="onToggleMyCalendarVisibility">
-							<image class="calendar-action-icon" src="{{ myCalendarVisible ? '/pages/statics/visible.svg' : '/pages/statics/invisible.svg' }}" mode="aspectFit" />
+							<image class="calendar-action-icon" src="{{ themeDisplay.icon(myCalendarVisible ? '/pages/statics/visible.svg' : '/pages/statics/invisible.svg', theme) }}" mode="aspectFit" />
 						</view>
 					</view>
 				</view>
@@ -34,7 +36,7 @@
 						<view wx:else class="calendar-share-icon calendar-share-icon--text">{{ share.iconText }}</view>
 						<text class="calendar-option-title">{{ share.displayTitle }}</text>
 						<view class="calendar-action toggle calendar-action--icon calendar-action--head-icon" data-token="{{ share.token }}" bindtap="onToggleShareVisibility">
-							<image class="calendar-action-icon" src="{{ share.visible ? '/pages/statics/visible.svg' : '/pages/statics/invisible.svg' }}" mode="aspectFit" />
+							<image class="calendar-action-icon" src="{{ themeDisplay.icon(share.visible ? '/pages/statics/visible.svg' : '/pages/statics/invisible.svg', theme) }}" mode="aspectFit" />
 						</view>
 					</view>
 				</view>
@@ -83,7 +85,7 @@
 						>
 							<text wx:if="{{ !cell.isPlaceholder }}" class="day-number">{{ cell.day }}</text>
 							<view wx:if="{{ !cell.isPlaceholder }}" class="day-events">
-								<view wx:for="{{ cell.displayEvents }}" wx:for-item="eventItem" wx:key="id" class="event-pill" style="background: {{ eventItem.color }}">
+								<view wx:for="{{ cell.displayEvents }}" wx:for-item="eventItem" wx:key="id" class="event-pill" style="background: {{ themeDisplay.surface(eventItem.color) }}">
 									<view class="event-pill-content">
 										<image
 											wx:if="{{ !eventItem.isOwner && eventItem.calendarIcon }}"
@@ -112,7 +114,7 @@
 	</view>
 	<view class="fab-right">
 		<view class="add-btn" bindtap="onOpenAddPopup">
-			<image class="add-btn-icon" src="/pages/statics/plus.svg" mode="aspectFit" />
+			<image class="add-btn-icon" src="{{themeDisplay.icon('/pages/statics/plus.svg', theme)}}" mode="aspectFit" />
 		</view>
 	</view>
 
@@ -124,7 +126,7 @@
 					<view class="day-popup-head-add" bindtap="onOpenAddFromDay">新增</view>
 				</view>
 				<view class="popup-close" bindtap="onCloseDayPopup">
-					<image class="popup-close-icon" src="/pages/statics/close.svg" mode="aspectFit" />
+					<image class="popup-close-icon" src="{{themeDisplay.icon('/pages/statics/close.svg', theme)}}" mode="aspectFit" />
 				</view>
 			</view>
 			<scroll-view class="popup-body day-popup-body" scroll-y="true" enhanced show-scrollbar="{{ false }}" bounces="{{ false }}">
@@ -133,10 +135,10 @@
 					<view wx:for="{{ dayPopupEvents }}" wx:for-item="dayEvent" wx:key="rowKey" class="day-event-swipe-row">
 						<view wx:if="{{ dayEvent.canEdit }}" class="day-event-swipe-actions">
 							<view class="day-event-swipe-action edit" data-row-key="{{ dayEvent.rowKey }}" bindtap="onEditEventFromDay">
-								<image class="day-event-action-icon day-event-action-icon--edit" src="/pages/statics/edit.svg" mode="aspectFit" />
+								<image class="day-event-action-icon day-event-action-icon--edit" src="{{themeDisplay.icon('/pages/statics/edit.svg', theme)}}" mode="aspectFit" />
 							</view>
 							<view class="day-event-swipe-action delete" data-row-key="{{ dayEvent.rowKey }}" bindtap="onDeleteEventFromDay">
-								<image class="day-event-action-icon" src="/pages/statics/delete.svg" mode="aspectFit" />
+								<image class="day-event-action-icon" src="{{themeDisplay.icon('/pages/statics/delete.svg', theme)}}" mode="aspectFit" />
 							</view>
 						</view>
 						<view
@@ -148,7 +150,7 @@
 							bindtouchend="onDayEventTouchEnd"
 							bindtouchcancel="onDayEventTouchEnd"
 						>
-							<view class="day-event-indicator" style="background: {{ dayEvent.color }}"></view>
+							<view class="day-event-indicator" style="background: {{ themeDisplay.surface(dayEvent.color) }}"></view>
 							<view class="day-event-main">
 								<view class="day-event-top">
 									<text class="day-event-title">{{ dayEvent.title }}</text>
@@ -173,13 +175,13 @@
 			<view class="popup-head">
 				<text class="popup-title">{{ eventPopupTitle }}</text>
 				<view class="popup-close" bindtap="onCloseEventPopup">
-					<image class="popup-close-icon" src="/pages/statics/close.svg" mode="aspectFit" />
+					<image class="popup-close-icon" src="{{themeDisplay.icon('/pages/statics/close.svg', theme)}}" mode="aspectFit" />
 				</view>
 			</view>
 			<view class="popup-body">
 				<view class="popup-field">
 					<text class="popup-label">日程</text>
-					<input class="popup-input" placeholder="例如：亲子活动 / 复诊" maxlength="40" value="{{ eventFormTitle }}" bindinput="onEventTitleInput" />
+					<input placeholder-class="{{theme === 'dark' ? 'theme-placeholder-dark' : ''}}" class="popup-input" placeholder="例如：亲子活动 / 复诊" maxlength="40" value="{{ eventFormTitle }}" bindinput="onEventTitleInput" />
 				</view>
 				<view class="popup-field">
 					<text class="popup-label">日期区间</text>
@@ -201,7 +203,7 @@
 							wx:for-item="color"
 							wx:key="*this"
 							class="palette-item {{ eventFormColor === color ? 'active' : '' }}"
-							style="background: {{ color }}"
+							style="background: {{ themeDisplay.surface(color) }}"
 							data-color="{{ color }}"
 							bindtap="onPickEventColor"
 						></view>
@@ -229,7 +231,7 @@
 					<text class="share-avatar-btn-text">点击更换头像</text>
 				</button>
 			</view>
-			<input class="share-name-input" maxlength="30" placeholder="例如：小青家庭日历（可选）" value="{{ shareInfoNameInput }}" bindinput="onShareInfoNameInput" />
+			<input placeholder-class="{{theme === 'dark' ? 'theme-placeholder-dark' : ''}}" class="share-name-input" maxlength="30" placeholder="例如：小青家庭日历（可选）" value="{{ shareInfoNameInput }}" bindinput="onShareInfoNameInput" />
 			<view class="share-name-actions">
 				<view class="share-name-btn share-name-btn--ghost" bindtap="onCancelShareInfoPopup">取消</view>
 				<view class="share-name-btn share-name-btn--primary" bindtap="onConfirmShareInfoPopup">确定</view>

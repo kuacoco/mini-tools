@@ -20,7 +20,7 @@ function filesIn(directory) {
 }
 
 const files = [
-  'app.js', 'app.json', 'sitemap.json', 'project.config.json',
+  'app.js', 'app.json', 'theme.json', 'sitemap.json', 'project.config.json',
   ...['pages', 'components', 'utils', 'cloudfunctions', 'scripts', 'tests'].flatMap(filesIn),
 ]
 const app = JSON.parse(read('app.json'))
@@ -83,6 +83,7 @@ for (const file of files) {
       require: createRequire(path.join(root, file)),
       Page: (value) => { definition = value },
       Component: (value) => { definition = value },
+      Behavior: value => value,
       wx: {}, console, setTimeout, clearTimeout,
     }, { filename: file })
     const methods = definition.methods || definition

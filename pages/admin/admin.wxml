@@ -1,3 +1,5 @@
+<page-meta page-style="{{themeStyle}}" />
+<wxs src="../../utils/theme-style.wxs" module="themeDisplay" />
 <navigation-bar title="管理后台" />
 <page-loader label="配置管理" ready="{{ !loading }}" />
 <view class="admin-page">
@@ -34,7 +36,7 @@
       <view class="popup-title">{{ editingFeideeId ? '编辑飞笛配置' : '添加飞笛配置' }}</view>
       <view class="popup-item">
         <text class="popup-label">用户标识</text>
-        <input
+        <input placeholder-class="{{theme === 'dark' ? 'theme-placeholder-dark' : ''}}"
           class="popup-input"
           placeholder="用于区分不同用户"
           value="{{ feideeUserId }}"
@@ -43,7 +45,7 @@
       </view>
       <view class="popup-item">
         <text class="popup-label">Authorization Token</text>
-        <textarea
+        <textarea placeholder-class="{{theme === 'dark' ? 'theme-placeholder-dark' : ''}}"
           class="popup-textarea"
           placeholder="请输入 Authorization Token"
           value="{{ feideeAuthorization }}"
@@ -54,7 +56,7 @@
       </view>
       <view class="popup-item">
         <text class="popup-label">Account IDs</text>
-        <textarea
+        <textarea placeholder-class="{{theme === 'dark' ? 'theme-placeholder-dark' : ''}}"
           class="popup-textarea"
           placeholder="多个用逗号分隔"
           value="{{ feideeAccountIds }}"
@@ -65,7 +67,7 @@
       </view>
       <view class="popup-item">
         <text class="popup-label">Trading Entity</text>
-        <input
+        <input placeholder-class="{{theme === 'dark' ? 'theme-placeholder-dark' : ''}}"
           class="popup-input"
           placeholder="请输入 Trading Entity ID"
           value="{{ feideeTradingEntity }}"

@@ -1,3 +1,4 @@
+const { themedPage } = require('../../utils/theme')
 const {
   getCurrentMonthKey,
   getCurrentDateString,
@@ -82,7 +83,7 @@ function normalizeRecentShareRecords(input) {
     .slice(0, MAX_RECENT_SHARE_RECORDS)
 }
 
-Page({
+Page(themedPage({
   data: {
     weekDays: WEEKDAYS,
     currentMonthKey: '',
@@ -799,4 +800,4 @@ Page({
     })
     this.loadMonthData(monthKey)
   },
-})
+}))

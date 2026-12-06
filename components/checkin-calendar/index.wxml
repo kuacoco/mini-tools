@@ -1,3 +1,4 @@
+<wxs src="../../utils/theme-style.wxs" module="themeDisplay" />
 <view class="checkin-calendar">
 	<view class="calendar-card">
 		<view class="calendar-topline">
@@ -9,13 +10,13 @@
 		</view>
 		<view class="month-row">
 			<view class="month-switch" bindtap="onPrevMonth">
-				<image class="month-switch-icon" src="/pages/statics/arrow-left.svg" mode="aspectFit" />
+				<image class="month-switch-icon" src="{{themeDisplay.icon('/pages/statics/arrow-left.svg', theme)}}" mode="aspectFit" />
 			</view>
 			<picker mode="selector" range="{{ monthPickerItems }}" range-key="label" value="{{ currentPickerIndex }}" bindchange="onSelectMonth">
 				<text class="month-title">{{ currentMonthLabel }}</text>
 			</picker>
 			<view class="month-switch" bindtap="onNextMonth">
-				<image class="month-switch-icon" src="/pages/statics/arrow-right.svg" mode="aspectFit" />
+				<image class="month-switch-icon" src="{{themeDisplay.icon('/pages/statics/arrow-right.svg', theme)}}" mode="aspectFit" />
 			</view>
 		</view>
 		<text wx:if="{{ caption }}" class="calendar-caption">{{ caption }}</text>

@@ -1,3 +1,4 @@
+const { themedPage } = require('../../utils/theme')
 const { fetchFeideeTransactions } = require('../../utils/budget-storage')
 const { getCurrentDateString } = require('../../utils/course-storage')
 const { formatAmount } = require('../../utils/amount-expression')
@@ -85,7 +86,7 @@ function buildCategorySections(list, collapsedMap) {
 
 const { isPrivilegedUser } = require('../../utils/privileged-user')
 
-Page({
+Page(themedPage({
   data: {
     headerKicker: 'TRANSACTION BILL',
     quickType: 'month',
@@ -276,4 +277,4 @@ Page({
     this.setData({ categoryFilter: null, categoryName: '' })
     this.loadTransactions()
   },
-})
+}))

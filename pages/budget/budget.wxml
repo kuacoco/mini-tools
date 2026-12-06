@@ -1,3 +1,5 @@
+<page-meta page-style="{{themeStyle}}" />
+<wxs src="../../utils/theme-style.wxs" module="themeDisplay" />
 <navigation-bar title="预算看板" />
 <page-loader label="预算看板" ready="{{ pageReady }}" />
 <view class="budget-page">
@@ -14,7 +16,7 @@
 						</view>
 						<view class="month-row">
 							<view class="month-switch" bindtap="onSummarySwipePrev">
-								<image class="month-switch-icon" src="/pages/statics/arrow-left.svg" mode="aspectFit" />
+								<image class="month-switch-icon" src="{{themeDisplay.icon('/pages/statics/arrow-left.svg', theme)}}" mode="aspectFit" />
 							</view>
 							<picker mode="selector" range="{{ monthPickerItems }}" range-key="label" value="{{ currentPickerIndex }}" bindchange="onSelectMonth">
 								<view class="month-title-wrap">
@@ -22,7 +24,7 @@
 								</view>
 							</picker>
 							<view class="month-switch" bindtap="onSummarySwipeNext">
-								<image class="month-switch-icon" src="/pages/statics/arrow-right.svg" mode="aspectFit" />
+								<image class="month-switch-icon" src="{{themeDisplay.icon('/pages/statics/arrow-right.svg', theme)}}" mode="aspectFit" />
 							</view>
 						</view>
 						<view class="summary-swiper-mount" wx:for="{{ [summarySwiperKey] }}" wx:key="*this">
@@ -85,7 +87,7 @@
 					<view class="group-summary">
 						<view class="group-title-row">
 							<view class="group-identity">
-								<view class="group-accent" style="background: {{ group.barColor }}"></view>
+								<view class="group-accent" style="background: {{ themeDisplay.surface(group.barColor) }}"></view>
 								<view class="group-title-copy">
 									<text class="group-eyebrow">一级分类 · {{ group.items.length }} 项</text>
 									<text class="group-name">{{ group.name }}</text>
@@ -108,8 +110,8 @@
 							</view>
 						</view>
 						<view class="group-progress-row">
-							<view class="progress-track group-progress" style="background: {{ group.trackColor }}">
-								<view class="progress-fill" style="width: {{ group.barWidth }}; background: {{ group.barColor }}"></view>
+							<view class="progress-track group-progress" style="background: {{ themeDisplay.surface(group.trackColor) }}">
+								<view class="progress-fill" style="width: {{ group.barWidth }}; background: {{ themeDisplay.surface(group.barColor) }}"></view>
 							</view>
 							<text class="group-percent">{{ group.percentText }}</text>
 						</view>
@@ -135,7 +137,7 @@
 							>
 								<view class="item-header">
 									<view class="child-name-wrap">
-										<view class="child-dot" style="background: {{ child.barColor }}"></view>
+										<view class="child-dot" style="background: {{ themeDisplay.surface(child.barColor) }}"></view>
 										<text class="item-name">{{ child.name }}</text>
 									</view>
 									<text class="child-remain {{ child.isOver ? 'over' : '' }}">{{ child.isOver ? '超支' : '剩余' }} ¥{{ child.remainText }}</text>
@@ -145,8 +147,8 @@
 									<text>已用 ¥{{ child.usedText }}</text>
 									<text>{{ child.percentText }}</text>
 								</view>
-								<view class="progress-track" style="background: {{ child.trackColor }}">
-									<view class="progress-fill" style="width: {{ child.barWidth }}; background: {{ child.barColor }}"></view>
+								<view class="progress-track" style="background: {{ themeDisplay.surface(child.trackColor) }}">
+									<view class="progress-fill" style="width: {{ child.barWidth }}; background: {{ themeDisplay.surface(child.barColor) }}"></view>
 								</view>
 							</view>
 						</view>
@@ -165,7 +167,7 @@
 			<view class="fab-menu-item" bindtap="onGoToAdmin">配置管理</view>
 		</view>
 		<view class="add-btn {{ showFabMenu && !fabMenuClosing ? 'is-active' : '' }}" bindtap="onToggleFabMenu">
-			<image class="add-btn-icon" src="/pages/statics/plus.svg" mode="aspectFit" />
+			<image class="add-btn-icon" src="{{themeDisplay.icon('/pages/statics/plus.svg', theme)}}" mode="aspectFit" />
 		</view>
 	</view>
 
@@ -173,17 +175,17 @@
 		<view class="popup-sheet" catchtap="noop">
 			<view class="popup-head">
 				<text class="popup-title">{{ addPopupTitle }}</text>
-				<view class="popup-close" bindtap="onClosePopup"><image class="popup-close-icon" src="/pages/statics/close.svg" mode="aspectFit"/></view>
+				<view class="popup-close" bindtap="onClosePopup"><image class="popup-close-icon" src="{{themeDisplay.icon('/pages/statics/close.svg', theme)}}" mode="aspectFit"/></view>
 			</view>
 			<view class="popup-content">
 					<view class="popup-item">
 						<text class="popup-label">一级分类</text>
-						<input wx:if="{{ addPopupMode === 'add' }}" class="popup-input" placeholder="例如：食品酒水" maxlength="20" value="{{ addParentName }}" bindinput="onAddParentNameInput" />
+						<input placeholder-class="{{theme === 'dark' ? 'theme-placeholder-dark' : ''}}" wx:if="{{ addPopupMode === 'add' }}" class="popup-input" placeholder="例如：食品酒水" maxlength="20" value="{{ addParentName }}" bindinput="onAddParentNameInput" />
 						<view wx:else class="popup-static-value">{{ addParentName }}</view>
 					</view>
 					<view class="popup-item">
 						<text class="popup-label">二级预算项</text>
-						<input class="popup-input" placeholder="例如：早午晚餐" maxlength="20" value="{{ addName }}" bindinput="onAddNameInput" />
+						<input placeholder-class="{{theme === 'dark' ? 'theme-placeholder-dark' : ''}}" class="popup-input" placeholder="例如：早午晚餐" maxlength="20" value="{{ addName }}" bindinput="onAddNameInput" />
 					</view>
 					<view class="popup-item">
 						<text class="popup-label">预算金额</text>
@@ -205,12 +207,12 @@
 		<view class="popup-sheet" catchtap="noop">
 			<view class="popup-head">
 				<text class="popup-title">编辑一级分类</text>
-				<view class="popup-close" bindtap="onClosePopup"><image class="popup-close-icon" src="/pages/statics/close.svg" mode="aspectFit"/></view>
+				<view class="popup-close" bindtap="onClosePopup"><image class="popup-close-icon" src="{{themeDisplay.icon('/pages/statics/close.svg', theme)}}" mode="aspectFit"/></view>
 			</view>
 			<view class="popup-content">
 				<view class="popup-item">
 					<text class="popup-label">一级分类名称</text>
-					<input class="popup-input" maxlength="20" value="{{ editingParentName }}" bindinput="onParentNameInput" />
+					<input placeholder-class="{{theme === 'dark' ? 'theme-placeholder-dark' : ''}}" class="popup-input" maxlength="20" value="{{ editingParentName }}" bindinput="onParentNameInput" />
 				</view>
 				<view class="parent-edit-hint">保存后会同步修改该分类下全部二级预算项的一级分类名称</view>
 				<view class="popup-copy-btn" bindtap="onSaveParentCategory">保存修改</view>
@@ -222,13 +224,13 @@
 		<view class="popup-sheet" catchtap="noop">
 			<view class="popup-head">
 				<text class="popup-title">选择要删除的预算项</text>
-				<view class="popup-close" bindtap="onCloseDeletePopup"><image class="popup-close-icon" src="/pages/statics/close.svg" mode="aspectFit" /></view>
+				<view class="popup-close" bindtap="onCloseDeletePopup"><image class="popup-close-icon" src="{{themeDisplay.icon('/pages/statics/close.svg', theme)}}" mode="aspectFit" /></view>
 			</view>
 			<view class="delete-budget-hint">{{ deleteMonthLabel }} · 已选 {{ deleteSelectedCount }} 项，删除后不可恢复</view>
 			<scroll-view scroll-y class="delete-budget-list">
 				<checkbox-group bindchange="onDeleteBudgetSelectionChange">
 					<label wx:for="{{ deleteBudgetItems }}" wx:key="id" class="delete-budget-row">
-						<checkbox value="{{ item.id }}" checked="{{ item.checked }}" color="#c45f73" />
+						<checkbox value="{{ item.id }}" checked="{{ item.checked }}" color="{{theme === 'dark' ? '#c4a7e7' : '#c45f73'}}" />
 						<view class="delete-budget-copy">
 							<text class="delete-budget-name">{{ item.name }}</text>
 							<text class="delete-budget-parent">{{ item.parentCategoryName }}</text>
@@ -247,7 +249,7 @@
 		<view class="popup-sheet" catchtap="noop">
 			<view class="popup-head">
 				<text class="popup-title">复制预算项</text>
-				<view class="popup-close" bindtap="onClosePopup"><image class="popup-close-icon" src="/pages/statics/close.svg" mode="aspectFit"/></view>
+				<view class="popup-close" bindtap="onClosePopup"><image class="popup-close-icon" src="{{themeDisplay.icon('/pages/statics/close.svg', theme)}}" mode="aspectFit"/></view>
 			</view>
 			<view class="popup-content">
 				<view class="popup-item">
@@ -266,7 +268,7 @@
                     <text wx:elif="{{!copyBudgetItems.length}}" class="delete-budget-hint">该月份没有可复制的预算项，请选择其他月份</text>
                     <checkbox-group wx:else bindchange="onCopyBudgetSelectionChange">
                         <label wx:for="{{copyBudgetItems}}" wx:key="id" class="delete-budget-row">
-                            <checkbox value="{{item.id}}" checked="{{item.checked}}" disabled="{{copyingBudget}}" color="#625394" />
+                            <checkbox value="{{item.id}}" checked="{{item.checked}}" disabled="{{copyingBudget}}" color="{{theme === 'dark' ? '#c4a7e7' : '#625394'}}" />
                             <view class="delete-budget-copy">
                                 <text class="delete-budget-name">{{item.name}}</text>
                                 <text class="delete-budget-parent">{{item.parentCategoryName}}</text>

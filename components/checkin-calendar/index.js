@@ -1,4 +1,5 @@
 Component({
+  behaviors: [require('../../utils/theme-behavior')(Behavior)],
   data: {
     innerSwiperIndex: 1,
   },

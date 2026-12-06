@@ -1,3 +1,4 @@
+const { themedPage } = require('../../utils/theme')
 const { fetchFeideeCategoryExpense } = require('../../utils/budget-storage')
 const { getCurrentDateString } = require('../../utils/course-storage')
 const { pickUniqueCategoryBg, categoryInitial } = require('../../utils/category-color')
@@ -49,7 +50,7 @@ function buildSections(rawSections, collapsedMap) {
 
 const { isPrivilegedUser } = require('../../utils/privileged-user')
 
-Page({
+Page(themedPage({
   data: {
     headerKicker: 'CATEGORY SPENDING',
     isPrivileged: false,
@@ -195,4 +196,4 @@ Page({
     const url = `/pages/feidee-bill/feidee-bill?startDate=${startDate}&endDate=${endDate}&categoryId=${encodeURIComponent(groupid)}&categoryName=${encodeURIComponent(groupname || '')}`
     wx.navigateTo({ url })
   },
-})
+}))

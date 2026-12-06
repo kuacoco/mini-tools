@@ -1,10 +1,11 @@
+const { themedPage } = require('../../utils/theme')
 const {
   listFeideeConfig,
   updateFeideeConfig,
   deleteFeideeConfig,
 } = require('../../utils/budget-storage')
 
-Page({
+Page(themedPage({
   data: {
     // 飞笛配置列表
     feideeConfigs: [],
@@ -143,4 +144,4 @@ Page({
   },
 
   noop() {}
-})
+}))

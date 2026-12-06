@@ -1,3 +1,4 @@
+const { themedPage } = require('../../utils/theme')
 const { isPrivilegedUser } = require('../../utils/privileged-user')
 
 const PRIVILEGED_TOOL_LIST = [
@@ -54,7 +55,7 @@ const BASE_TOOL_LIST = [
   },
 ]
 
-Page({
+Page(themedPage({
   data: {
     toolList: BASE_TOOL_LIST,
     toolGroups: [{ id: 'life', title: '生活工具', items: BASE_TOOL_LIST }],
@@ -85,4 +86,4 @@ Page({
       path: '/pages/index/index',
     }
   },
-})
+}))

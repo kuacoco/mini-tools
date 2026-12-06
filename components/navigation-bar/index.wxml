@@ -3,7 +3,7 @@
 		<view class="navigation-bar__left" style="width: {{sideWidth}}px;">
 			<block wx:if="{{back}}">
 				<view class="navigation-bar__buttons" bindtap="back" hover-class="navigation-bar__buttons--active" hover-stay-time="70">
-					<image class="navigation-bar__button navigation-bar__btn_goback" src="../../images/back-arrow.png"></image>
+					<image class="navigation-bar__button navigation-bar__btn_goback" src="{{theme === 'dark' ? '/images/back-arrow-dark.svg' : '/images/back-arrow.png'}}"></image>
 				</view>
 			</block>
 			<block wx:else>

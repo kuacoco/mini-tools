@@ -1,3 +1,4 @@
+const { themedPage } = require('../../utils/theme')
 const {
   getCurrentMonthKey,
   getMonthBudgetList,
@@ -98,7 +99,7 @@ function vibrateLight() {
   wx.vibrateShort()
 }
 
-Page({
+Page(themedPage({
   data: {
     monthKey: '',
     monthLabel: '',
@@ -930,4 +931,4 @@ Page({
       path: '/pages/budget/budget',
     }
   },
-})
+}))

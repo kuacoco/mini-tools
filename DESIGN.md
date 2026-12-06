@@ -160,3 +160,7 @@ Layout: one Skyline scroll owner, 28rpx page spacing, white 30rpx cards with 1rp
 Canonical owners: `pages/child-growth`, `components/growth-chart`, `utils/growth-model.js`, `utils/growth-chart-draw.js`, and `utils/growth-storage.js`. Color/font/radius ownership stays page scoped; the new tool tile alone adds a sage gradient #E4EEDA → #F3F8ED in `pages/index/index.wxss`. The home base tool count is now four, preserving the four privileged spending tools and their order.
 
 预算复制弹窗复用删除预算的二级分类勾选行、父分类辅助文字与底部操作区；保留紫色确认按钮，列表使用明确高度以兼容 Skyline。
+
+### Day/night appearance
+
+日间配色保持原值。夜间使用 #17151F 页面底色、#25222E 主要卡片/弹窗，背景按原色相分层，主要文字为浅灰紫，弱文字和边框分别映射。颜色角色和所有原始值由 `scripts/build-theme-tokens.py` 维护，生成 `utils/theme-tokens.js` 与 `styles/theme-tokens.wxss`，页面/组件 WXSS 引用统一变量；不通过整体滤镜改变图片或语义色。成长曲线独立使用夜间轴线、标记和文字。功能及所有页面覆盖清单见 `docs/THEMES.md`。

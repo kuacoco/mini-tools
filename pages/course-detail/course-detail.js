@@ -1,3 +1,4 @@
+const { themedPage } = require('../../utils/theme')
 const {
   getCurrentMonthKey,
   getCurrentDateString,
@@ -46,7 +47,7 @@ function uniqueCheckinDates(logs) {
   return out
 }
 
-Page({
+Page(themedPage({
   data: {
     courseId: '',
     shareToken: '',
@@ -358,4 +359,4 @@ Page({
   onBackToCourse() {
     wx.navigateBack({ delta: 1 })
   },
-})
+}))

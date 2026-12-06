@@ -19,6 +19,7 @@ function vibrateLight() {
 }
 
 Component({
+  behaviors: [require('../../utils/theme-behavior')(Behavior)],
   properties: {
     /** 主按钮文案，如「保存预算项」「保存」 */
     primaryButtonText: { type: String, value: '保存' },

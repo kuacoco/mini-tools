@@ -1,4 +1,5 @@
 Component({
+  behaviors: [require('../../utils/theme-behavior')(Behavior)],
   options: {
     multipleSlots: true, // 在组件定义时的选项中启用多slot支持
   },
@@ -12,11 +13,11 @@ Component({
     },
     background: {
       type: String,
-      value: '#f7f5ff',
+      value: 'var(--theme-bg-f7f5ff,#f7f5ff)',
     },
     color: {
       type: String,
-      value: '#1f1f1f',
+      value: 'var(--theme-ink-1f1f1f,#1f1f1f)',
     },
     back: {
       type: Boolean,
