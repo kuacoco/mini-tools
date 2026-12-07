@@ -310,13 +310,13 @@
   font-weight: 650;
 }
 
-.checkin-calendar.theme-dark .month-switch { background: #373143; border: 1rpx solid #89799f; }
+.checkin-calendar.theme-dark .month-switch { background: var(--night-control); border: 1rpx solid var(--night-border); }
 .checkin-calendar.theme-dark .month-switch-icon { width: 28rpx; height: 28rpx; }
-.checkin-calendar.theme-dark .calendar-day.is-selected .day-number { background: #c8b3e8; color: #261a36; }
-.checkin-calendar.theme-dark .selected-date-bar { background: #493959; border: 1rpx solid #a78bbf; }
+.checkin-calendar.theme-dark .calendar-day.is-selected .day-number { background: var(--night-accent); color: var(--night-accent-ink); }
+.checkin-calendar.theme-dark .selected-date-bar { background: var(--night-badge); border: 1rpx solid var(--night-border); }
 .checkin-calendar.theme-dark .selected-date-icon,
 .checkin-calendar.theme-dark .today-badge,
-.checkin-calendar.theme-dark .today-btn { background: #302737; color: #fff2ff; }
+.checkin-calendar.theme-dark .today-btn { background: var(--night-control); color: var(--night-text); }
 .checkin-calendar.theme-dark .selected-date-label,
 .checkin-calendar.theme-dark .selected-date-value,
-.checkin-calendar.theme-dark .today-btn-text { color: #f4eaff; }
+.checkin-calendar.theme-dark .today-btn-text { color: var(--night-text); }

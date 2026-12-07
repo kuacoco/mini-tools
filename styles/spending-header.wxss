@@ -175,10 +175,10 @@
 }
 
 
-.theme-dark .period-badge { background: #423653; border: 1rpx solid #9984b5; }
-.theme-dark .period-badge-dot { background: #dbc3f5; }
-.theme-dark .period-badge-text { color: #f4eaff; }
-.theme-dark .quick-seg { background: #302a39; border: 1rpx solid #89799f; }
-.theme-dark .quick-seg-item { color: #f2eaf8; }
-.theme-dark .quick-seg-item.active { background: #c8b3e8; color: #261a36; }
-.theme-dark .month-pager-text { color: #f2eaf8; }
+.theme-dark .period-badge { background: var(--night-badge); border: 1rpx solid var(--night-border); }
+.theme-dark .period-badge-dot { background: var(--night-accent); }
+.theme-dark .period-badge-text { color: var(--night-text); }
+.theme-dark .quick-seg { background: var(--night-control); border: 1rpx solid var(--night-border); }
+.theme-dark .quick-seg-item { color: var(--night-text); }
+.theme-dark .quick-seg-item.active { background: var(--night-accent); color: var(--night-accent-ink); }
+.theme-dark .month-pager-text { color: var(--night-text); }

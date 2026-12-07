@@ -77,7 +77,7 @@
 		<block wx:else>
 			<view wx:for="{{ sections }}" wx:key="key" wx:for-item="section" class="bill-group">
 				<view class="sheet-cat" hover-class="sheet-cat--active" hover-stay-time="80" data-key="{{ section.key }}" bindtap="onToggleCategory">
-					<view class="sheet-cat-icon" style="background-color: {{ themeDisplay.categoryBadge(section.catIconBg, theme) }}">
+					<view class="sheet-cat-icon" style="{{ theme === 'dark' ? 'border-color' : 'background-color' }}: {{ themeDisplay.categoryBadge(section.catIconBg, theme) }}">
 						<text class="sheet-cat-icon-text">{{ section.catInitial }}</text>
 					</view>
 					<view class="sheet-cat-mid">

@@ -458,4 +458,4 @@ page {
   font-weight: 650;
 }
 
-.theme-dark .hero-avatar { border-color: #ad9dbf; }
+.theme-dark .hero-avatar { border-color: var(--night-border); }

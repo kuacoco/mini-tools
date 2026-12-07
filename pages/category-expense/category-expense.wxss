@@ -319,7 +319,7 @@ page {
   height: calc(120rpx + env(safe-area-inset-bottom));
 }
 
-.theme-dark .sheet-cat-arrow, .theme-dark .child-arrow { color: #d7c8ef; }
+.theme-dark .sheet-cat-arrow, .theme-dark .child-arrow { color: var(--night-accent); }
 
-.theme-dark .sheet-cat-icon { border-color: #e3d2f3; }
-.theme-dark .sheet-cat-icon-text { color: #221a2b; }
+.theme-dark .sheet-cat-icon { background-color: var(--night-badge); }
+.theme-dark .sheet-cat-icon-text { color: var(--night-text); }

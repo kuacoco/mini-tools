@@ -507,7 +507,7 @@ page {
 
 /* Warm graphite keeps the tool colors in small accents. */
 .theme-dark .tool-item { background: #252429; border-color: #39363f; }
-.theme-dark .home-page .theme-option.is-selected { color: #211a2b; background: #b9a8e3; }
+.theme-dark .home-page .theme-option.is-selected { color: var(--night-accent-ink); background: var(--night-accent); }
 .theme-dark .tool-card-mark-fill { background: #d194a6; }
 .theme-dark .tool-item--spending-bill .tool-card-mark-fill { background: #b9a8e3; }
 .theme-dark .tool-item--category-expense .tool-card-mark-fill { background: #80bec9; }

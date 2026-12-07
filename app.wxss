@@ -17,11 +17,11 @@
 /* Shared night controls need a visible edge against graphite cards. */
 .theme-root.theme-dark .month-switch,
 .theme-root.theme-dark .month-pager-btn {
-  background: #373143;
-  border: 1rpx solid #89799f;
+  background: var(--night-control);
+  border: 1rpx solid var(--night-border);
 }
 .theme-root.theme-dark .month-switch-icon { width: 28rpx; height: 28rpx; }
 .theme-root.theme-dark .add-btn {
-  background: #655083;
-  border-color: #bfabdf;
+  background: var(--night-primary);
+  border-color: var(--night-border);
 }

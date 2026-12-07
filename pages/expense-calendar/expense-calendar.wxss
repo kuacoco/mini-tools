@@ -408,8 +408,8 @@ page {
   color: var(--theme-ink-c65f77,#c65f77);
 }
 
-.theme-dark .active-days-badge { background: #423653; border-color: #9984b5; }
-.theme-dark .active-days-dot { background: #dbc3f5; }
+.theme-dark .active-days-badge { background: var(--night-badge); border-color: var(--night-border); }
+.theme-dark .active-days-dot { background: var(--night-accent); }
 .theme-dark .day-cell { background: #302c35; border: 1rpx solid #766b7e; }
 .theme-dark .day-cell.is-placeholder { background: transparent; border-color: transparent; }
 .theme-dark .tone-swatch { border: 1rpx solid #b38da7; }
