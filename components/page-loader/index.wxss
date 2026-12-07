@@ -204,3 +204,9 @@
   from { transform: translateX(0); }
   to { transform: translateX(188rpx); }
 }
+
+.page-loader.theme-dark { background: #19181c; }
+.page-loader.theme-dark .loader-glow { opacity: 0; }
+.page-loader.theme-dark .loader-mark { background: #252429; border-color: #555257; }
+.page-loader.theme-dark .loader-track { background: #3b393d; }
+.page-loader.theme-dark .loader-progress { background: var(--night-accent); }

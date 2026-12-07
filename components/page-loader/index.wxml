@@ -1,6 +1,6 @@
 <view
   wx:if="{{ visible }}"
-  class="page-loader {{ leaving ? 'is-leaving' : '' }}"
+  class="page-loader theme-{{theme}} {{ leaving ? 'is-leaving' : '' }}"
   catchtouchmove="noop"
  style="{{themeVariables}}">
   <view class="loader-glow loader-glow--left"></view>

@@ -99,3 +99,30 @@
 .theme-root.theme-dark .stepper-btn.disabled {
   opacity: .55;
 }
+
+.theme-root.theme-dark .swipe-action.edit,
+.theme-root.theme-dark .day-event-swipe-action.edit,
+.theme-root.theme-dark .btn-refresh,
+.theme-root.theme-dark .stepper-row {
+  background: #3b393d;
+  border-color: #6a656e;
+  color: #f0edf2;
+}
+.theme-root.theme-dark .swipe-action.delete,
+.theme-root.theme-dark .day-event-swipe-action.delete {
+  background: #803b51;
+  color: #fff2f6;
+}
+.theme-root.theme-dark .btn-copy,
+.theme-root.theme-dark .error-btn,
+.theme-root.theme-dark .record-option.active {
+  background: var(--night-accent);
+  color: var(--night-accent-ink);
+}
+.theme-root.theme-dark .record-option.active .record-option-title {
+  color: var(--night-accent-ink);
+}
+.theme-root.theme-dark .btn-copy[disabled] {
+  background: #343336;
+  color: #b9b3bf;
+}
