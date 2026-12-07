@@ -36,6 +36,13 @@ const crudActions = new Map([
   [...read(`cloudfunctions/${name}/index.js`).matchAll(/case ['"]([^'"]+)['"]/g)]
     .map((match) => match[1])
 )]))
+const sharedHeader = read('templates/spending-header.wxml').trimEnd()
+for (const page of ['feidee-bill', 'category-expense']) {
+  const markup = read(`pages/${page}/${page}.wxml`)
+  const header = markup.match(/<!-- spending-header:start -->\n([\s\S]*?)\n\s*<!-- spending-header:end -->/)
+  check(header?.[1] === sharedHeader, `${page}: 头部模板不同步，请运行 node scripts/sync-spending-header.js`)
+}
+
 let eventCount = 0
 
 for (const file of files) {

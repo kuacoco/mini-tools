@@ -78,6 +78,12 @@ async function main() {
           else await page.evaluate(mode => window.themeApi.setThemeMode(mode), mode)
           await page.waitForTimeout(950)
           assert.equal(await page.evaluate(() => window.page.data.theme), mode)
+          if (name === 'feidee-bill' || name === 'category-expense') {
+            const header = page.locator('.expense-top-card')
+            assert.ok(await header.isVisible(), `${route}: summary card must be visible`)
+            assert.ok(await header.locator('.amount-value').isVisible())
+            assert.equal(await header.locator('.month-pager-btn').count(), 2)
+          }
           assert.ok(await page.locator('#app').innerText(), `${route} ${scene}`)
           const surfaces = await page.locator('#app').evaluate(el => [...el.querySelectorAll('*')].filter(node => node.getBoundingClientRect().width && node.getBoundingClientRect().height).map(node => ({ cls: node.className, bg: getComputedStyle(node).backgroundColor })))
           if (mode === 'dark') {
