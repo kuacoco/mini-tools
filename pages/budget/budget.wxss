@@ -1004,3 +1004,5 @@ page {
 
 .copy-budget-list { height: 34vh; }
 .copy-budget-confirm { background: var(--theme-bg-625394,#625394); color: var(--theme-ink-ffffff,#fff); }
+
+.theme-dark .popup-picker-arrow { border-top-color: #d7c8ef; }

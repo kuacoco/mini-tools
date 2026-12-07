@@ -641,3 +641,6 @@ page {
 }
 
 .popup-btn.primary:active { transform: scale(0.985); }
+
+.theme-dark .nav-title-arrow { color: #d7c8ef; }
+.theme-dark .course-avatar { border-color: #ad9dbf; }

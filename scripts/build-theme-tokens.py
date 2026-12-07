@@ -26,11 +26,15 @@ def dark(value, role):
     h, l, s = colorsys.rgb_to_hls(*(x / 255 for x in rgb))
     if role == 'bg' and max(rgb) == 0: return value
     if role == 'shadow': return 'rgba(0,0,0,%s)' % (alpha if alpha is not None else .35)
-    if role == 'ink':
+    if role == 'accent':
+        out = '#%02x%02x%02x' % tuple(
+            round(x * 255) for x in colorsys.hls_to_rgb(h, .66, min(s, .62))
+        )
+    elif role == 'ink':
         if max(rgb) - min(rgb) < 12:
-            out = '#f0edf2' if l < .4 or l > .9 else '#b7b2c5'
+            out = '#f0edf2' if l < .4 or l > .9 else '#c7c1cf'
         else:
-            out = '#%02x%02x%02x' % tuple(round(x * 255) for x in colorsys.hls_to_rgb(h, .86 if l < .3 else .76, min(s, .55)))
+            out = '#%02x%02x%02x' % tuple(round(x * 255) for x in colorsys.hls_to_rgb(h, .89 if l < .3 else .81, min(s, .55)))
     elif role == 'line':
         out = '#%02x%02x%02x' % tuple(round(x * 255) for x in colorsys.hls_to_rgb(h, .27, min(s, .25)))
     else:
@@ -79,7 +83,9 @@ for p in files:
 for folder in ('pages', 'utils', 'components'):
     for p in (ROOT / folder).rglob('*.js'):
         if p.name in ('theme-tokens.js', 'theme.js'): continue
-        for m in re.finditer(r'#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b', p.read_text()): token(m[0], 'bg')
+        for m in re.finditer(r'#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b', p.read_text()):
+            token(m[0], 'bg')
+            token(m[0], 'accent')
         for m in re.finditer(r'var\(--(theme-[\w-]+),(' + COLOR + r')\)', p.read_text()):
             entries[m[1]] = [m[2], dark(m[2], m[1].split('-')[1])]
 for folder in ('pages', 'components'):

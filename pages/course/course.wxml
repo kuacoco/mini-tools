@@ -123,7 +123,7 @@
 								<text class="progress-percent">{{ item.percentText }}</text>
 							</view>
 							<view class="progress-track" style="background: {{ themeDisplay.surface(item.trackColor) }}">
-								<view class="progress-fill" style="width: {{ item.barWidth }}; background: {{ themeDisplay.surface(item.barColor) }}"></view>
+								<view class="progress-fill" style="width: {{ item.barWidth }}; background: {{ themeDisplay.accent(item.barColor) }}"></view>
 							</view>
 						</view>
 					</view>

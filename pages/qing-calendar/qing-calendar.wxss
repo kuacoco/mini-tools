@@ -1351,3 +1351,6 @@ page {
   background: var(--theme-bg-eeedf4,#eeedf4);
   color: var(--theme-ink-747589,#747589);
 }
+
+.theme-dark .nav-title-arrow { color: #d7c8ef; }
+.theme-dark .calendar-share-icon, .theme-dark .day-event-owner-icon { border: 1rpx solid #a899b8; }

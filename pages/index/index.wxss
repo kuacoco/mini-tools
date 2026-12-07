@@ -516,3 +516,5 @@ page {
 .theme-dark .tool-item--qing-calendar .tool-card-mark-fill { background: #81c2b0; }
 .theme-dark .tool-item--location .tool-card-mark-fill { background: #c4a0d3; }
 .theme-dark .tool-item--child-growth .tool-card-mark-fill { background: #a8bc8c; }
+
+.theme-dark .tool-open-arrow { width: 26rpx; height: 26rpx; }

@@ -387,3 +387,5 @@ page {
   height: calc(112rpx + constant(safe-area-inset-bottom));
   height: calc(112rpx + env(safe-area-inset-bottom));
 }
+
+.theme-dark .sheet-cat-arrow { color: #d7c8ef; }

@@ -88,7 +88,7 @@
 					<view class="group-summary">
 						<view class="group-title-row">
 							<view class="group-identity">
-								<view class="group-accent" style="background: {{ themeDisplay.surface(group.barColor) }}"></view>
+								<view class="group-accent" style="background: {{ themeDisplay.accent(group.barColor) }}"></view>
 								<view class="group-title-copy">
 									<text class="group-eyebrow">一级分类 · {{ group.items.length }} 项</text>
 									<text class="group-name">{{ group.name }}</text>
@@ -112,7 +112,7 @@
 						</view>
 						<view class="group-progress-row">
 							<view class="progress-track group-progress" style="background: {{ themeDisplay.surface(group.trackColor) }}">
-								<view class="progress-fill" style="width: {{ group.barWidth }}; background: {{ themeDisplay.surface(group.barColor) }}"></view>
+								<view class="progress-fill" style="width: {{ group.barWidth }}; background: {{ themeDisplay.accent(group.barColor) }}"></view>
 							</view>
 							<text class="group-percent">{{ group.percentText }}</text>
 						</view>
@@ -138,7 +138,7 @@
 							>
 								<view class="item-header">
 									<view class="child-name-wrap">
-										<view class="child-dot" style="background: {{ themeDisplay.surface(child.barColor) }}"></view>
+										<view class="child-dot" style="background: {{ themeDisplay.accent(child.barColor) }}"></view>
 										<text class="item-name">{{ child.name }}</text>
 									</view>
 									<text class="child-remain {{ child.isOver ? 'over' : '' }}">{{ child.isOver ? '超支' : '剩余' }} ¥{{ child.remainText }}</text>
@@ -149,7 +149,7 @@
 									<text>{{ child.percentText }}</text>
 								</view>
 								<view class="progress-track" style="background: {{ themeDisplay.surface(child.trackColor) }}">
-									<view class="progress-fill" style="width: {{ child.barWidth }}; background: {{ themeDisplay.surface(child.barColor) }}"></view>
+									<view class="progress-fill" style="width: {{ child.barWidth }}; background: {{ themeDisplay.accent(child.barColor) }}"></view>
 								</view>
 							</view>
 						</view>

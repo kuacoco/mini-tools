@@ -41,13 +41,13 @@
 			<view class="hero-progress-wrap">
 				<view class="hero-progress-head">
 					<view class="hero-progress-title">
-						<view class="hero-progress-dot" style="background: {{ themeDisplay.surface(barColor) }}"></view>
+						<view class="hero-progress-dot" style="background: {{ themeDisplay.accent(barColor) }}"></view>
 						<text class="hero-progress-label">课程完成进度</text>
 					</view>
 					<text class="hero-percent">{{ percentText }}</text>
 				</view>
 				<view class="progress-track" style="background: {{ themeDisplay.surface(trackColor) }}">
-					<view class="progress-fill" style="width: {{ barWidth }}; background: {{ themeDisplay.surface(barColor) }}"></view>
+					<view class="progress-fill" style="width: {{ barWidth }}; background: {{ themeDisplay.accent(barColor) }}"></view>
 				</view>
 			</view>
 		</view>
