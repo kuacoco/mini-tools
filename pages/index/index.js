@@ -57,7 +57,7 @@ const BASE_TOOL_LIST = [
 
 Page(themedPage({
   data: {
-    toolIconBaseUrl: '/images/home-solid/',
+    toolIconBaseUrl: 'https://ccboxpicbeds.oss-cn-shanghai.aliyuncs.com/picbed/solid-',
     toolList: BASE_TOOL_LIST,
     toolGroups: [{ id: 'life', title: '生活工具', items: BASE_TOOL_LIST }],
   },
