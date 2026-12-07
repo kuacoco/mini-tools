@@ -26,8 +26,8 @@
 					<text>{{ toolList.length }} 个工具随时可用</text>
 				</view>
 				<view class="tool-capability-list">
-					<text wx:if="{{ toolGroups.length > 1 }}" class="tool-capability tool-capability--pink">消费</text>
-					<text wx:if="{{ toolGroups.length > 1 }}" class="tool-capability tool-capability--yellow">预算</text>
+					<text wx:if="{{ showSpendingTools }}" class="tool-capability tool-capability--pink">消费</text>
+					<text wx:if="{{ showSpendingTools }}" class="tool-capability tool-capability--yellow">预算</text>
 					<text class="tool-capability tool-capability--blue">课程</text>
 					<text class="tool-capability tool-capability--green">日程</text>
 				</view>
@@ -42,14 +42,9 @@
 			</view>
 		</view>
 
-		<view wx:for="{{ toolGroups }}" wx:for-item="group" wx:key="id" class="tool-group tool-group--{{ group.id }}">
-			<view wx:if="{{ group.id === 'feidee' }}" class="folder-tab">
-				<view class="folder-tab-dot" aria-hidden="true"></view>
-				<text>{{ group.title }}</text>
-			</view>
 		<view class="tool-grid">
 			<view
-				wx:for="{{ group.items }}"
+				wx:for="{{ toolList }}"
 				wx:key="id"
 				class="tool-item tool-item--{{ item.id }} {{ pressedToolPath === item.path ? 'tool-item--active' : '' }}"
 				hover-class="tool-item--active"
@@ -69,7 +64,6 @@
 					</view>
 				</view>
 			</view>
-		</view>
 		</view>
 
 		<view class="home-footer-card">

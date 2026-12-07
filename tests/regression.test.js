@@ -179,22 +179,27 @@ test('删除中途失败：剔除已删项，保留剩余选择以便重试', as
 
 test('首页权限与随手记卡片顺序保持不变', async () => {
   let allowed = false
-  let destination
+  let resolveDestination
   const page = loadPage('pages/index/index.js', {
     '../../utils/privileged-user': { isPrivilegedUser: async () => allowed },
-  }, { navigateTo: ({ url }) => { destination = url } })
+  }, { navigateTo: ({ url, complete }) => { complete(); resolveDestination(url) } })
+  page.setData = (data, callback) => { Object.assign(page.data, data); callback?.() }
   await page.onShow()
   assert.equal(page.data.toolList.length, 4)
   allowed = true
   await page.onShow()
-  assert.deepEqual(plain(page.data.toolGroups[0].items.map((item) => item.title)), ['预算看板', '消费账单', '分类支出', '消费日历'])
+  assert.deepEqual(plain(page.data.toolList.slice(0, 4).map((item) => item.title)), ['预算看板', '消费账单', '分类支出', '消费日历'])
+  assert.equal(page.data.showSpendingTools, true)
+  assert.equal(page.data.toolList.length, 8)
   for (const item of page.data.toolList) {
+    const destination = new Promise((resolve) => { resolveDestination = resolve })
     page.onToolTap({ currentTarget: { dataset: { path: item.path } } })
-    assert.equal(destination, item.path)
+    assert.equal(await destination, item.path)
   }
   allowed = false
   await page.onShow()
-  assert.equal(page.data.toolGroups.length, 1)
+  assert.equal(page.data.showSpendingTools, false)
+  assert.equal(page.data.toolList.length, 4)
 })
 
 function loadCloud(name, context, database, overrides = {}) {

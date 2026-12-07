@@ -60,7 +60,7 @@ Page(themedPage({
     toolIconBaseUrl: 'https://ccboxpicbeds.oss-cn-shanghai.aliyuncs.com/picbed/solid-',
     pressedToolPath: '',
     toolList: BASE_TOOL_LIST,
-    toolGroups: [{ id: 'life', title: '生活工具', items: BASE_TOOL_LIST }],
+    showSpendingTools: false,
   },
 
   async onShow() {
@@ -68,11 +68,7 @@ Page(themedPage({
     const toolList = privileged
       ? [...PRIVILEGED_TOOL_LIST, ...BASE_TOOL_LIST]
       : BASE_TOOL_LIST
-    const toolGroups = [
-      ...(privileged ? [{ id: 'feidee', title: '随手记', items: PRIVILEGED_TOOL_LIST }] : []),
-      { id: 'life', title: '生活工具', items: BASE_TOOL_LIST },
-    ]
-    this.setData({ toolList, toolGroups })
+    this.setData({ toolList, showSpendingTools: privileged })
   },
 
   onToolTap(e) {
