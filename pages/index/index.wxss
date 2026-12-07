@@ -316,6 +316,38 @@ page {
   -webkit-line-clamp: 2;
 }
 
+.tool-card-mark {
+  margin-top: auto;
+  padding-top: 14rpx;
+}
+
+.tool-card-mark-track {
+  width: 62rpx;
+  height: 6rpx;
+  overflow: hidden;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.68);
+}
+
+.tool-card-mark-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 999rpx;
+  background: var(--theme-bg-ee7895,#ee7895);
+  transform: scaleX(0.55);
+  transform-origin: left center;
+  transition: transform 110ms ease;
+}
+
+.tool-item--active .tool-card-mark-fill { transform: scaleX(1); }
+.tool-item--child-growth .tool-card-mark-fill { background: #82a565; }
+.tool-item--spending-bill .tool-card-mark-fill { background: var(--theme-bg-967ce7,#967ce7); }
+.tool-item--category-expense .tool-card-mark-fill { background: var(--theme-bg-55b4c4,#55b4c4); }
+.tool-item--budget .tool-card-mark-fill { background: var(--theme-bg-efb740,#efb740); }
+.tool-item--course .tool-card-mark-fill { background: var(--theme-bg-62a6e9,#62a6e9); }
+.tool-item--qing-calendar .tool-card-mark-fill { background: var(--theme-bg-42bea8,#42bea8); }
+.tool-item--location .tool-card-mark-fill { background: var(--theme-bg-c477d6,#c477d6); }
+
 .home-footer-card {
   position: relative;
   z-index: 1;
@@ -419,3 +451,13 @@ page {
 /* Warm graphite keeps the tool colors in small accents. */
 .theme-dark .tool-item { background: #252429; border-color: #39363f; }
 .theme-dark .home-page .theme-option.is-selected { color: var(--night-accent-ink); background: var(--night-accent); }
+
+.theme-dark .tool-card-mark-track { background: #3d3943; }
+.theme-dark .tool-card-mark-fill { background: #d194a6; }
+.theme-dark .tool-item--spending-bill .tool-card-mark-fill { background: #b9a8e3; }
+.theme-dark .tool-item--category-expense .tool-card-mark-fill { background: #80bec9; }
+.theme-dark .tool-item--budget .tool-card-mark-fill { background: #dbba7c; }
+.theme-dark .tool-item--course .tool-card-mark-fill { background: #90b4df; }
+.theme-dark .tool-item--qing-calendar .tool-card-mark-fill { background: #81c2b0; }
+.theme-dark .tool-item--location .tool-card-mark-fill { background: #c4a0d3; }
+.theme-dark .tool-item--child-growth .tool-card-mark-fill { background: #a8bc8c; }

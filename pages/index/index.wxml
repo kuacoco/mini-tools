@@ -63,6 +63,11 @@
 				<image class="tool-icon" src="{{ toolIconBaseUrl + item.id + (theme === 'dark' ? '-dark.png' : '-light.png') }}" mode="aspectFit" aria-hidden="true" />
 				<text class="tool-title">{{ item.title }}</text>
 				<text class="tool-desc">{{ item.desc }}</text>
+				<view class="tool-card-mark" aria-hidden="true">
+					<view class="tool-card-mark-track">
+						<view class="tool-card-mark-fill"></view>
+					</view>
+				</view>
 			</view>
 		</view>
 		</view>
