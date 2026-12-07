@@ -47,7 +47,7 @@
 				<view class="folder-tab-dot" aria-hidden="true"></view>
 				<text>{{ group.title }}</text>
 			</view>
-		<view class="tool-grid tool-grid--{{ group.id }}">
+		<view class="tool-grid">
 			<view
 				wx:for="{{ group.items }}"
 				wx:key="id"
@@ -59,17 +59,9 @@
 				aria-role="button"
 				aria-label="{{ item.title }}"
 			>
-				<view class="tool-card-head">
-					<image class="tool-icon" src="{{ toolIconBaseUrl + item.id + (theme === 'dark' ? '-dark.png' : '-light.png') }}" mode="aspectFit" aria-hidden="true" />
-					<text class="tool-title">{{ item.title }}</text>
-					<view class="tool-open">
-						<image class="tool-open-arrow" src="{{themeDisplay.icon('/pages/statics/arrow-right.svg', theme)}}" mode="aspectFit" />
-					</view>
-				</view>
+				<image class="tool-icon" src="{{ toolIconBaseUrl + item.id + (theme === 'dark' ? '-dark.png' : '-light.png') }}" mode="aspectFit" aria-hidden="true" />
+				<text class="tool-title">{{ item.title }}</text>
 				<text class="tool-desc">{{ item.desc }}</text>
-				<view class="tool-card-mark">
-					<view class="tool-card-mark-fill"></view>
-				</view>
 			</view>
 		</view>
 		</view>
