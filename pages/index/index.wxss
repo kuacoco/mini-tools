@@ -320,6 +320,14 @@ page {
   justify-content: space-between;
 }
 
+.tool-icon {
+  display: block;
+  flex: 0 0 36rpx;
+  width: 36rpx;
+  height: 36rpx;
+  margin-right: 6rpx;
+}
+
 .tool-title {
   flex: 1;
   min-width: 0;
