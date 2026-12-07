@@ -425,12 +425,12 @@ page {
 
 /* Match the loading emblem on dark surfaces. */
 .theme-dark .toolbox-mark { background: #302d35; border-color: #9b919f; }
-.theme-dark .toolbox-square--pink,
-.theme-dark .footer-color--pink { background: #f17391; }
-.theme-dark .toolbox-square--yellow,
-.theme-dark .footer-color--yellow { background: #f5b83e; }
-.theme-dark .toolbox-square--blue,
-.theme-dark .footer-color--blue { background: #55a6e9; }
+.theme-dark .toolbox-square--pink { background: #f17391; }
+.theme-dark .toolbox-square--yellow { background: #f5b83e; }
+.theme-dark .toolbox-square--blue { background: #55a6e9; }
 .theme-dark .toolbox-square--purple { background: #9274ef; }
 
 .theme-dark .footer-color { border-color: #615a64; }
+.theme-dark .footer-color--pink { background: #f27a96; }
+.theme-dark .footer-color--yellow { background: #f2b83f; }
+.theme-dark .footer-color--blue { background: #5ba8e8; }
