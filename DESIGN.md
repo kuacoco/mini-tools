@@ -163,4 +163,4 @@ Canonical owners: `pages/child-growth`, `components/growth-chart`, `utils/growth
 
 ### Day/night appearance
 
-日间配色保持原值。夜间使用 #17151F 页面底色、#25222E 主要卡片/弹窗，背景按原色相分层，主要文字为浅灰紫，弱文字和边框分别映射。颜色角色和所有原始值由 `scripts/build-theme-tokens.py` 维护，生成 `utils/theme-tokens.js` 与 `styles/theme-tokens.wxss`，页面/组件 WXSS 引用统一变量；不通过整体滤镜改变图片或语义色。成长曲线独立使用夜间轴线、标记和文字。功能及所有页面覆盖清单见 `docs/THEMES.md`。
+日间配色保持原值。夜间使用 #19181C 页面底色、#252429 主要卡片/弹窗，浅色表面在夜间以暖石墨为底，仅保留少量原色相，主要文字为浅灰白，弱文字和边框分别映射。颜色角色和所有原始值由 `scripts/build-theme-tokens.py` 维护，生成 `utils/theme-tokens.js` 与 `styles/theme-tokens.wxss`，页面/组件 WXSS 引用统一变量；不通过整体滤镜改变图片或语义色。成长曲线独立使用夜间轴线、标记和文字。首页夜间卡片采用统一暖石墨，工具类别通过各自色标区分，外观选中态使用 #B9A8E3 雾紫。功能及所有页面覆盖清单见 `docs/THEMES.md`。

@@ -15,7 +15,7 @@ page {
   --theme-bg-231f38-a0_22: rgba(35, 31, 56, 0.22);
   --theme-bg-231f38-a0_32: rgba(35, 31, 56, 0.32);
   --theme-bg-231f38-a0_36: rgba(35, 31, 56, 0.36);
-  --theme-bg-25222e: #25222E;
+  --theme-bg-252429: #252429;
   --theme-bg-2c253e-a0_3: rgba(44,37,62,.3);
   --theme-bg-2dd4bf: #2dd4bf;
   --theme-bg-2dd4bf-a0_16: rgba(45, 212, 191, 0.16);

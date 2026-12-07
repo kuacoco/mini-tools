@@ -7,8 +7,8 @@
   },
   "dark": {
     "navText": "white",
-    "navBackground": "#17151f",
-    "pageBackground": "#17151f",
+    "navBackground": "#19181c",
+    "pageBackground": "#19181c",
     "backgroundText": "light"
   }
 }

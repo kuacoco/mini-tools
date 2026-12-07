@@ -504,3 +504,15 @@ page {
 .home-page .theme-option::after { border: 0; }
 .home-page .theme-option.is-selected { color: var(--theme-ink-625394,#625394); background: var(--theme-bg-eae4f7,#EAE4F7); font-weight: 600; }
 .theme-picker-pressed { opacity: .65; }
+
+/* Warm graphite keeps the tool colors in small accents. */
+.theme-dark .tool-item { background: #252429; border-color: #39363f; }
+.theme-dark .home-page .theme-option.is-selected { color: #211a2b; background: #b9a8e3; }
+.theme-dark .tool-card-mark-fill { background: #d194a6; }
+.theme-dark .tool-item--spending-bill .tool-card-mark-fill { background: #b9a8e3; }
+.theme-dark .tool-item--category-expense .tool-card-mark-fill { background: #80bec9; }
+.theme-dark .tool-item--budget .tool-card-mark-fill { background: #dbba7c; }
+.theme-dark .tool-item--course .tool-card-mark-fill { background: #90b4df; }
+.theme-dark .tool-item--qing-calendar .tool-card-mark-fill { background: #81c2b0; }
+.theme-dark .tool-item--location .tool-card-mark-fill { background: #c4a0d3; }
+.theme-dark .tool-item--child-growth .tool-card-mark-fill { background: #a8bc8c; }

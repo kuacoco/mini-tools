@@ -147,7 +147,7 @@ test('real button/picker handlers immediately update the current page, even befo
   page.onThemeModeChange({ currentTarget: { dataset: { mode: 'dark' } }, detail: {} })
   assert.equal(page.data.themeModeLabel, '夜间')
   assert.equal(page.data.theme, 'dark')
-  assert.ok(page.data.themeStyle.includes('--theme-bg-f7f5ff:#17151f'))
+  assert.ok(page.data.themeStyle.includes('--theme-bg-f7f5ff:#19181c'))
   assert.equal(page.data.draft, '保留未保存输入')
   page.onThemeModeChange({ detail: { value: '1' } })
   assert.equal(page.data.theme, 'light')

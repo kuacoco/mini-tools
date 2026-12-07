@@ -44,7 +44,7 @@ function drawGrowthChart(ctx, model, width, height, selected = -1, theme = 'ligh
       ctx.beginPath(); ctx.moveTo(g.x(p.x), g.top); ctx.lineTo(g.x(p.x), g.bottom); ctx.stroke(); ctx.setLineDash([])
     }
     ctx.beginPath(); ctx.arc(g.x(p.x), g.y(p.y), i === selected ? 5 : 3.5, 0, Math.PI * 2)
-    ctx.fillStyle = (dark ? '#25222E' : '#FFFFFF'); ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.stroke()
+    ctx.fillStyle = (dark ? '#252429' : '#FFFFFF'); ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.stroke()
   })
   return g
 }

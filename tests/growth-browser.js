@@ -96,7 +96,7 @@ async function main() {
     assert.equal(await page.evaluate(() => window.page.data.theme), 'dark')
     await page.screenshot({ path: path.join(artifacts, 'dark-overview.png') })
     await page.getByText('＋ 记录一次成长', { exact: true }).click()
-    assert.equal(await page.locator('.growth-sheet').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(37, 34, 46)')
+    assert.equal(await page.locator('.growth-sheet').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(37, 36, 41)')
     await page.screenshot({ path: path.join(artifacts, 'dark-record-form.png') })
     await page.getByRole('button', { name: '关闭', exact: true }).click()
     await page.evaluate(() => { window.themeApi.setThemeMode('system'); window.systemTheme='dark'; window.themeListener({theme:'dark'}) })

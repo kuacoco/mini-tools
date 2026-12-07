@@ -34,7 +34,7 @@ function state() {
   if (!cached || cached.theme !== theme || cached.themeMode !== mode) {
     const index = theme === 'dark' ? 1 : 0
     const themeVariables = Object.keys(tokens).map(key => `--${key}:${tokens[key][index]}`).join(';')
-    const pageNativeStyle = `background-color:${theme === 'dark' ? '#17151f' : '#f7f5ff'};color:${theme === 'dark' ? '#eeeaf5' : '#30314a'}`
+    const pageNativeStyle = `background-color:${theme === 'dark' ? '#19181c' : '#f7f5ff'};color:${theme === 'dark' ? '#f0edf2' : '#30314a'}`
     const themeStyle = themeVariables + ';' + pageNativeStyle
     cached = { theme, themeMode: mode, themeModeIndex: MODES.indexOf(mode), themeModeLabel: LABELS[MODES.indexOf(mode)], themeStyle, themeVariables, pageNativeStyle }
   }
@@ -43,8 +43,8 @@ function state() {
 function applyNativeTheme() {
   if (typeof wx === 'undefined') return
   const dark = state().theme === 'dark'
-  if (typeof wx.setNavigationBarColor === 'function') wx.setNavigationBarColor({ frontColor: dark ? '#ffffff' : '#000000', backgroundColor: dark ? '#17151f' : '#f7f5ff' })
-  if (typeof wx.setBackgroundColor === 'function') wx.setBackgroundColor({ backgroundColor: dark ? '#17151f' : '#f7f5ff', backgroundColorTop: dark ? '#17151f' : '#f7f5ff', backgroundColorBottom: dark ? '#17151f' : '#f7f5ff' })
+  if (typeof wx.setNavigationBarColor === 'function') wx.setNavigationBarColor({ frontColor: dark ? '#ffffff' : '#000000', backgroundColor: dark ? '#19181c' : '#f7f5ff' })
+  if (typeof wx.setBackgroundColor === 'function') wx.setBackgroundColor({ backgroundColor: dark ? '#19181c' : '#f7f5ff', backgroundColorTop: dark ? '#19181c' : '#f7f5ff', backgroundColorBottom: dark ? '#19181c' : '#f7f5ff' })
   if (typeof wx.setBackgroundTextStyle === 'function') wx.setBackgroundTextStyle({ textStyle: dark ? 'light' : 'dark' })
 }
 function publish() {

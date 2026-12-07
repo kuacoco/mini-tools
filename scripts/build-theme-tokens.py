@@ -28,14 +28,22 @@ def dark(value, role):
     if role == 'shadow': return 'rgba(0,0,0,%s)' % (alpha if alpha is not None else .35)
     if role == 'ink':
         if max(rgb) - min(rgb) < 12:
-            out = '#f0edf6' if l < .4 or l > .9 else '#b7b2c5'
+            out = '#f0edf2' if l < .4 or l > .9 else '#b7b2c5'
         else:
             out = '#%02x%02x%02x' % tuple(round(x * 255) for x in colorsys.hls_to_rgb(h, .86 if l < .3 else .76, min(s, .55)))
     elif role == 'line':
         out = '#%02x%02x%02x' % tuple(round(x * 255) for x in colorsys.hls_to_rgb(h, .27, min(s, .25)))
     else:
-        if value.lower() in ('#f7f5ff', '#f4fbf7', '#fff9f0'): out = '#17151f'
-        elif min(rgb) > 248: out = '#25222e'
+        if value.lower() in ('#f7f5ff', '#f4fbf7', '#fff9f0'): out = '#19181c'
+        elif value.lower() in ('#eae4f7', '#7c6a9d', '#625394'): out = '#524466'
+        elif min(rgb) > 248: out = '#252429'
+        elif l >= .83:
+            # Light tinted surfaces become graphite with a small trace of their original hue.
+            tint = .10 if l > .94 else .20
+            out = '#%02x%02x%02x' % tuple(
+                round(base * (1 - tint) + channel * 65 * tint)
+                for base, channel in zip((37, 36, 41), colorsys.hls_to_rgb(h, .55, min(s, .5)))
+            )
         else:
             target = .14 if l > .94 else .18 if l > .83 else .23 if l > .68 else .31
             # Bright badge/primary fills keep their identity without glowing at night.
