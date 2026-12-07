@@ -103,7 +103,7 @@ async function main() {
           assert.equal(await page.evaluate(() => window.page.data.theme), 'dark')
           await page.evaluate(() => { window.systemTheme='light'; window.systemChange({theme:'light'}) })
           assert.equal(await page.evaluate(() => window.page.data.theme), 'light')
-          assert.ok(await page.getByText('外观 · 跟随系统', { exact: true }).isVisible())
+          assert.equal(await page.getByRole('button', { name: '跟随系统主题', exact: true }).getAttribute('aria-pressed'), 'true')
         }
         assert.deepEqual(errors, [], route)
         results.push(`${name}/${scene}`)
