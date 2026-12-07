@@ -102,3 +102,17 @@
   filter: brightness(0.96);
   box-shadow: inset 0 2rpx 8rpx var(--theme-shadow-595e82-a0_12,rgba(89, 94, 130, 0.12));
 }
+
+.amount-keyboard.theme-dark .kb-key,
+.amount-keyboard.theme-dark .action-key.ghost {
+  background: #3b393d;
+  border-color: #6a656e;
+  color: #f0edf2;
+}
+.amount-keyboard.theme-dark .action-key.primary {
+  background: var(--night-accent);
+  border-color: var(--night-accent);
+  color: var(--night-accent-ink);
+}
+.amount-keyboard.theme-dark .kb-key-hover,
+.amount-keyboard.theme-dark .action-key-hover { opacity: .78; }

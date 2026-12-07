@@ -1,4 +1,4 @@
-<view class="amount-keyboard" style="{{themeVariables}}">
+<view class="amount-keyboard theme-{{theme}}" style="{{themeVariables}}">
   <view class="kb-body">
     <view class="kb-num-area">
       <view wx:for="{{ keyboardRows }}" wx:key="index" class="kb-row">

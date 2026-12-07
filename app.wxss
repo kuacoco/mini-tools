@@ -25,3 +25,77 @@
   background: var(--night-primary);
   border-color: var(--night-border);
 }
+
+/* Night overlays share neutral graphite layers across pages. */
+.theme-root.theme-dark .popup-mask,
+.theme-root.theme-dark .sheet-backdrop,
+.theme-root.theme-dark .share-name-mask,
+.theme-root.theme-dark .fab-mask {
+  background: rgba(0, 0, 0, .64);
+  backdrop-filter: none;
+}
+.theme-root.theme-dark .calendar-dropdown-mask,
+.theme-root.theme-dark .record-dropdown-mask {
+  background: rgba(0, 0, 0, .44);
+  backdrop-filter: none;
+}
+.theme-root.theme-dark .popup-sheet,
+.theme-root.theme-dark .popup-mask > .popup-content,
+.theme-root.theme-dark .growth-sheet,
+.theme-root.theme-dark .share-name-dialog,
+.theme-root.theme-dark .calendar-dropdown-panel,
+.theme-root.theme-dark .record-dropdown-panel {
+  background: #28272a;
+  border-color: #555257;
+}
+.theme-root.theme-dark .popup-input,
+.theme-root.theme-dark .popup-textarea,
+.theme-root.theme-dark .popup-static-value,
+.theme-root.theme-dark .popup-picker-trigger,
+.theme-root.theme-dark .budget-amount-input,
+.theme-root.theme-dark .date-picker-btn,
+.theme-root.theme-dark .stepper-input,
+.theme-root.theme-dark .share-name-input,
+.theme-root.theme-dark .growth-sheet .profile-name-input,
+.theme-root.theme-dark .growth-sheet .note-input,
+.theme-root.theme-dark .growth-sheet .date-field {
+  background: #343336;
+  border-color: #625e64;
+  color: #f0edf2;
+}
+.theme-root.theme-dark .popup-close,
+.theme-root.theme-dark .sheet-heading .sheet-close,
+.theme-root.theme-dark .popup-btn.cancel,
+.theme-root.theme-dark .delete-budget-cancel,
+.theme-root.theme-dark .share-name-btn--ghost,
+.theme-root.theme-dark .fab-menu-item,
+.theme-root.theme-dark .stepper-btn,
+.theme-root.theme-dark .growth-sheet .measurement-steps button,
+.theme-root.theme-dark .growth-sheet .secondary-button,
+.theme-root.theme-dark .growth-sheet .sex-option {
+  background: #3b393d;
+  border-color: #6a656e;
+  color: #f0edf2;
+}
+.theme-root.theme-dark .popup-btn.primary,
+.theme-root.theme-dark .popup-btn.confirm,
+.theme-root.theme-dark .popup-copy-btn,
+.theme-root.theme-dark .copy-budget-confirm,
+.theme-root.theme-dark .share-name-btn--primary,
+.theme-root.theme-dark .day-popup-head-add,
+.theme-root.theme-dark .growth-sheet .sex-option.sex-selected {
+  background: var(--night-accent);
+  border-color: var(--night-accent);
+  color: var(--night-accent-ink);
+}
+.theme-root.theme-dark .delete-budget-confirm { background: #803b51; color: #fff2f6; }
+.theme-root.theme-dark .fab-menu-item.fab-menu-item-danger,
+.theme-root.theme-dark .growth-sheet .delete-button { color: #ffafc2; }
+.theme-root.theme-dark .copy-budget-confirm[disabled],
+.theme-root.theme-dark .delete-budget-confirm[disabled],
+.theme-root.theme-dark .delete-budget-cancel[disabled],
+.theme-root.theme-dark .popup-btn.is-disabled,
+.theme-root.theme-dark .popup-btn.disabled,
+.theme-root.theme-dark .stepper-btn.disabled {
+  opacity: .55;
+}

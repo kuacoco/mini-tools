@@ -67,7 +67,7 @@ async function main() {
       const name = route.split('/')[1]
       const base = dataFor(route)
       const scenes = [['overview', base]]
-      for (const flag of Object.keys(base).filter(key => /^show.*Popup$/.test(key))) scenes.push([flag, { ...base, [flag]: true }])
+      for (const flag of Object.keys(base).filter(key => /^show.*(?:Popup|Dropdown|FabMenu)$/.test(key))) scenes.push([flag, { ...base, [flag]: true }])
       for (const [scene, data] of scenes) {
         const errors = []
         page.on('pageerror', error => errors.push(error.message))
@@ -81,6 +81,9 @@ async function main() {
           assert.ok(await page.locator('#app').innerText(), `${route} ${scene}`)
           const surfaces = await page.locator('#app').evaluate(el => [...el.querySelectorAll('*')].filter(node => node.getBoundingClientRect().width && node.getBoundingClientRect().height).map(node => ({ cls: node.className, bg: getComputedStyle(node).backgroundColor })))
           if (mode === 'dark') {
+            const masks = surfaces.filter(({ cls }) =>
+              typeof cls === 'string' && /(?:^| )(?:popup-mask|share-name-mask|fab-mask|calendar-dropdown-mask|record-dropdown-mask)(?: |$)/.test(cls))
+            for (const { bg } of masks) assert.match(bg, /^rgba\(0, 0, 0, 0\.(44|64)\)$/, `${route} ${scene}: neutral night mask`)
             const navColor = await page.locator('.mock-navigation').evaluate(el => getComputedStyle(el).color)
             assert.ok(navColor.match(/\d+/g).slice(0,3).every(n => Number(n) > 150), 'native navigation title must stay legible')
             const bright = surfaces.filter(item => /^rgb\(/.test(item.bg) && item.bg.match(/\d+/g).slice(0,3).every(n => Number(n) > 230))
