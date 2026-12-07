@@ -114,3 +114,13 @@ test('shared components subscribe on attach and stop updating after detach', () 
   m.api.setThemeMode('dark')
   assert.equal(component.data.theme, 'light')
 })
+
+test('client package excludes unused source logo and separately deployed cloud functions', () => {
+  const config = require('../project.config.json')
+  assert.ok(config.packOptions.ignore.some(item => item.type === 'file' && item.value === 'images/mini-tools-logo.png'))
+  assert.ok(config.packOptions.ignore.some(item => item.type === 'folder' && item.value === 'cloudfunctions'))
+  assert.equal(config.cloudfunctionRoot, 'cloudfunctions/')
+  for (const route of require('../app.json').pages) {
+    assert.ok(!fs.readFileSync(path.join(root, route + '.wxml'), 'utf8').includes('mini-tools-logo.png'))
+  }
+})

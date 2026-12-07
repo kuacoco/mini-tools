@@ -18,6 +18,14 @@
       {
         "type": "folder",
         "value": "tests"
+      },
+      {
+        "type": "file",
+        "value": "images/mini-tools-logo.png"
+      },
+      {
+        "type": "folder",
+        "value": "cloudfunctions"
       }
     ],
     "include": []
