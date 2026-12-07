@@ -5,6 +5,7 @@ const path = require('node:path')
 const vm = require('node:vm')
 const root = path.resolve(__dirname, '..')
 const tokens = require('../utils/theme-tokens')
+const { projectRoutes } = require('../scripts/project-routes')
 function manager(stored, initial = 'dark', unsupported = false) {
   let system = initial, listener, saved, registrations = 0
   const native = []
@@ -62,8 +63,8 @@ test('every registered page participates and no component style owner is omitted
   const app = require('../app.json')
   assert.equal(app.darkmode, true)
   assert.equal(app.themeLocation, 'theme.json')
-  assert.equal(app.pages.length, 12)
-  for (const route of app.pages) {
+  assert.equal(projectRoutes(app).length, 12)
+  for (const route of projectRoutes(app)) {
     const js = fs.readFileSync(path.join(root, route + '.js'), 'utf8')
     const wxml = fs.readFileSync(path.join(root, route + '.wxml'), 'utf8')
     assert.match(js, /Page\(themedPage\(/, route)
@@ -120,7 +121,20 @@ test('client package excludes unused source logo and separately deployed cloud f
   assert.ok(config.packOptions.ignore.some(item => item.type === 'file' && item.value === 'images/mini-tools-logo.png'))
   assert.ok(config.packOptions.ignore.some(item => item.type === 'folder' && item.value === 'cloudfunctions'))
   assert.equal(config.cloudfunctionRoot, 'cloudfunctions/')
-  for (const route of require('../app.json').pages) {
+  for (const route of projectRoutes(require('../app.json'))) {
     assert.ok(!fs.readFileSync(path.join(root, route + '.wxml'), 'utf8').includes('mini-tools-logo.png'))
   }
+})
+
+test('all original tool and share routes are preserved across on-demand packages', () => {
+  const app = require('../app.json')
+  assert.deepEqual(app.pages, ['pages/index/index'])
+  assert.equal(app.subPackages.length, 11)
+  assert.deepEqual(projectRoutes(app), [
+    'pages/index/index', 'pages/child-growth/child-growth',
+    'pages/expense-calendar/expense-calendar', 'pages/expense-calendar-detail/expense-calendar-detail',
+    'pages/budget/budget', 'pages/feidee-bill/feidee-bill', 'pages/category-expense/category-expense',
+    'pages/course/course', 'pages/course-detail/course-detail', 'pages/qing-calendar/qing-calendar',
+    'pages/location/location', 'pages/admin/admin',
+  ])
 })

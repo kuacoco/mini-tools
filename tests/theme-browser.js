@@ -6,6 +6,7 @@ const vm = require('node:vm')
 const assert = require('node:assert/strict')
 const { createRequire } = require('node:module')
 const { chromium } = require('playwright')
+const { projectRoutes } = require('../scripts/project-routes')
 const root = path.resolve(__dirname, '..')
 const read = file => fs.readFileSync(path.join(root, file), 'utf8')
 const artifacts = '/tmp/theme-verification'
@@ -59,7 +60,7 @@ async function main() {
   const results = []
   try {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
-    for (const route of require('../app.json').pages.filter(route => !route.includes('child-growth') && (!process.env.THEME_ROUTE || route.includes(process.env.THEME_ROUTE)))) {
+    for (const route of projectRoutes(require('../app.json')).filter(route => !route.includes('child-growth') && (!process.env.THEME_ROUTE || route.includes(process.env.THEME_ROUTE)))) {
       const name = route.split('/')[1]
       const base = dataFor(route)
       const scenes = [['overview', base]]

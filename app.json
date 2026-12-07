@@ -1,17 +1,6 @@
 {
   "pages": [
-    "pages/index/index",
-    "pages/child-growth/child-growth",
-    "pages/expense-calendar/expense-calendar",
-    "pages/expense-calendar-detail/expense-calendar-detail",
-    "pages/budget/budget",
-    "pages/feidee-bill/feidee-bill",
-    "pages/category-expense/category-expense",
-    "pages/course/course",
-    "pages/course-detail/course-detail",
-    "pages/qing-calendar/qing-calendar",
-    "pages/location/location",
-    "pages/admin/admin"
+    "pages/index/index"
   ],
   "usingComponents": {
     "page-loader": "/components/page-loader/index"
@@ -45,5 +34,84 @@
     "getLocation"
   ],
   "darkmode": true,
-  "themeLocation": "theme.json"
+  "themeLocation": "theme.json",
+  "subPackages": [
+    {
+      "name": "child-growth",
+      "root": "pages/child-growth",
+      "pages": [
+        "child-growth"
+      ]
+    },
+    {
+      "name": "expense-calendar",
+      "root": "pages/expense-calendar",
+      "pages": [
+        "expense-calendar"
+      ]
+    },
+    {
+      "name": "expense-calendar-detail",
+      "root": "pages/expense-calendar-detail",
+      "pages": [
+        "expense-calendar-detail"
+      ]
+    },
+    {
+      "name": "budget",
+      "root": "pages/budget",
+      "pages": [
+        "budget"
+      ]
+    },
+    {
+      "name": "feidee-bill",
+      "root": "pages/feidee-bill",
+      "pages": [
+        "feidee-bill"
+      ]
+    },
+    {
+      "name": "category-expense",
+      "root": "pages/category-expense",
+      "pages": [
+        "category-expense"
+      ]
+    },
+    {
+      "name": "course",
+      "root": "pages/course",
+      "pages": [
+        "course"
+      ]
+    },
+    {
+      "name": "course-detail",
+      "root": "pages/course-detail",
+      "pages": [
+        "course-detail"
+      ]
+    },
+    {
+      "name": "qing-calendar",
+      "root": "pages/qing-calendar",
+      "pages": [
+        "qing-calendar"
+      ]
+    },
+    {
+      "name": "location",
+      "root": "pages/location",
+      "pages": [
+        "location"
+      ]
+    },
+    {
+      "name": "admin",
+      "root": "pages/admin",
+      "pages": [
+        "admin"
+      ]
+    }
+  ]
 }

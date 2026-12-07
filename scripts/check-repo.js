@@ -24,7 +24,9 @@ const files = [
   ...['pages', 'components', 'utils', 'cloudfunctions', 'scripts', 'tests'].flatMap(filesIn),
 ]
 const app = JSON.parse(read('app.json'))
-const routes = new Set(app.pages.map((page) => `/${page}`))
+const { projectRoutes } = require('./project-routes')
+const allRoutes = projectRoutes(app)
+const routes = new Set(allRoutes.map((page) => `/${page}`))
 const crudActions = new Map([
   ['callBudgetCrud', 'budgetCrud'],
   ['callCourseCrud', 'courseCrud'],
@@ -103,7 +105,7 @@ for (const file of files) {
   }
 }
 
-for (const route of app.pages) {
+for (const route of allRoutes) {
   for (const extension of ['js', 'json', 'wxml', 'wxss']) {
     check(exists(`${route}.${extension}`), `页面文件缺失 ${route}.${extension}`)
   }
@@ -113,5 +115,5 @@ if (failures.length) {
   console.error(failures.join('\n'))
   process.exitCode = 1
 } else {
-  console.log(`检查通过：${app.pages.length} 个页面，${eventCount} 个事件绑定，JS/JSON、本地引用、组件、路由、云函数与静态资源。`)
+  console.log(`检查通过：${allRoutes.length} 个页面，${eventCount} 个事件绑定，JS/JSON、本地引用、组件、路由、云函数与静态资源。`)
 }
