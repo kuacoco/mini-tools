@@ -16,7 +16,7 @@
 				<text class="hero-mode">{{ isViewerMode ? '只读查看' : '持续积累' }}</text>
 			</view>
 			<view class="hero-main">
-				<view class="hero-avatar" style="background: {{ themeDisplay.surface(avatarColor) }}">
+				<view class="hero-avatar" style="background: {{ themeDisplay.surface(avatarColor) }}; {{ theme === 'dark' ? 'border-color:' + themeDisplay.accent(barColor) : '' }}">
 					<text class="hero-char">{{ firstChar }}</text>
 				</view>
 				<view class="hero-text">

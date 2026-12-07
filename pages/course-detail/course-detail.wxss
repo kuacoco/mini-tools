@@ -457,5 +457,3 @@ page {
   font-size: 27rpx;
   font-weight: 650;
 }
-
-.theme-dark .hero-avatar { border-color: var(--night-border); }

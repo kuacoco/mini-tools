@@ -410,8 +410,8 @@ page {
 
 .theme-dark .active-days-badge { background: var(--night-badge); border-color: var(--night-border); }
 .theme-dark .active-days-dot { background: var(--night-accent); }
-.theme-dark .day-cell { background: #302c35; border: 1rpx solid #766b7e; }
-.theme-dark .day-cell.is-placeholder { background: transparent; border-color: transparent; }
+.theme-dark .day-cell { background: #333139; border: 0; margin: 2rpx; }
+.theme-dark .day-cell.is-placeholder { background: transparent; }
 .theme-dark .tone-swatch { border: 1rpx solid #b38da7; }
 .theme-dark .day-cell.tone-1, .theme-dark .tone-swatch--one { background: #503344; }
 .theme-dark .day-cell.tone-2, .theme-dark .tone-swatch--two { background: #754759; }
@@ -421,3 +421,10 @@ page {
 .theme-dark .day-cell.tone-2 .day-number, .theme-dark .day-cell.tone-2 .day-amount { color: #fff2f7; }
 .theme-dark .day-cell.tone-3 .day-number, .theme-dark .day-cell.tone-3 .day-amount,
 .theme-dark .day-cell.tone-4 .day-number, .theme-dark .day-cell.tone-4 .day-amount { color: #281824; }
+
+.theme-dark .day-cell.is-today .day-number {
+  padding: 2rpx 9rpx;
+  border-radius: 9rpx;
+  background: var(--night-accent);
+  color: var(--night-accent-ink);
+}

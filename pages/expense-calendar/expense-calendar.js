@@ -70,6 +70,7 @@ function buildCalendarCells(monthKey, spendMap) {
   const amounts = Object.keys(spendMap || {}).map((key) => Number(spendMap[key] || 0))
   const maxAmount = amounts.length ? Math.max(...amounts) : 0
   const cells = []
+  const today = getDateKey(Date.now())
 
   for (let i = 0; i < firstWeekday; i += 1) {
     cells.push({ key: `placeholder-start-${i}`, isPlaceholder: true })
@@ -82,6 +83,7 @@ function buildCalendarCells(monthKey, spendMap) {
       key: date,
       date,
       day,
+      isToday: date === today,
       amount,
       amountText: formatAmount(amount),
       intensity: getIntensity(amount, maxAmount),

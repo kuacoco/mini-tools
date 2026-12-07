@@ -83,7 +83,7 @@
 				>
 					<view class="item-row">
 						<block wx:if="{{ isViewerMode }}">
-							<view class="course-avatar {{ item.checkedToday ? 'checked' : '' }}" style="background: {{ themeDisplay.surface(item.avatarColor) }}">
+							<view class="course-avatar {{ item.checkedToday ? 'checked' : '' }}" style="background: {{ themeDisplay.surface(item.avatarColor) }}; {{ theme === 'dark' ? 'border-color:' + themeDisplay.accent(item.barColor) : '' }}">
 								<text wx:if="{{ !item.checkedToday }}" class="avatar-char">{{ item.firstChar }}</text>
 								<text wx:else class="avatar-check">✓</text>
 							</view>
@@ -91,7 +91,7 @@
 						<block wx:else>
 							<view
 								class="course-avatar {{ item.checkedToday ? 'checked' : '' }}"
-								style="background: {{ themeDisplay.surface(item.avatarColor) }}"
+								style="background: {{ themeDisplay.surface(item.avatarColor) }}; {{ theme === 'dark' ? 'border-color:' + themeDisplay.accent(item.barColor) : '' }}"
 								data-id="{{ item.id }}"
 								catchtap="onToggleCheckin"
 							>

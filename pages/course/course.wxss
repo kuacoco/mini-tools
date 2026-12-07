@@ -643,5 +643,4 @@ page {
 .popup-btn.primary:active { transform: scale(0.985); }
 
 .theme-dark .nav-title-arrow { color: var(--night-accent); }
-.theme-dark .course-avatar { border-color: var(--night-border); }
 .theme-dark .avatar-char, .theme-dark .avatar-check { color: var(--night-text); }

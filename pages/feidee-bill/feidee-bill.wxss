@@ -392,3 +392,5 @@ page {
 
 .theme-dark .sheet-cat-icon { background-color: var(--night-badge); }
 .theme-dark .sheet-cat-icon-text { color: var(--night-text); }
+
+.theme-dark .filter-icon { background: var(--night-accent); color: var(--night-accent-ink); }

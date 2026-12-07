@@ -1354,3 +1354,19 @@ page {
 
 .theme-dark .nav-title-arrow { color: var(--night-accent); }
 .theme-dark .calendar-share-icon, .theme-dark .day-event-owner-icon { border: 1rpx solid var(--night-border); }
+
+.theme-dark .calendar-day {
+  flex: 1 0 0;
+  width: auto;
+  min-width: 0;
+  margin: 2rpx;
+  border: 0;
+  background: #333139;
+}
+.theme-dark .calendar-day.is-placeholder { background: transparent; }
+.theme-dark .calendar-day.is-selected .day-number { background: var(--night-badge); }
+.theme-dark .calendar-day.is-today .day-number,
+.theme-dark .calendar-day.is-selected.is-today .day-number {
+  background: var(--night-accent);
+  color: var(--night-accent-ink);
+}

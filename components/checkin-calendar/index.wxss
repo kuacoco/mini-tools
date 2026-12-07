@@ -320,3 +320,9 @@
 .checkin-calendar.theme-dark .selected-date-label,
 .checkin-calendar.theme-dark .selected-date-value,
 .checkin-calendar.theme-dark .today-btn-text { color: var(--night-text); }
+
+.checkin-calendar.theme-dark .selected-date-bar .selected-date-icon,
+.checkin-calendar.theme-dark .calendar-day.is-today .day-number {
+  background: var(--night-accent);
+  color: var(--night-accent-ink);
+}

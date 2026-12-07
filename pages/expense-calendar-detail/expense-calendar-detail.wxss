@@ -425,3 +425,5 @@ page {
   font-weight: 750;
   font-variant-numeric: tabular-nums;
 }
+
+.theme-dark .date-icon { background: var(--night-accent); color: var(--night-accent-ink); }
