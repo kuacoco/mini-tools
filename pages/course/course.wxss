@@ -644,3 +644,6 @@ page {
 
 .theme-dark .nav-title-arrow { color: #d7c8ef; }
 .theme-dark .course-avatar { border-color: #ad9dbf; }
+
+.theme-dark .course-avatar { border-color: #d4bedf; }
+.theme-dark .avatar-char, .theme-dark .avatar-check { color: #fff8ff; }

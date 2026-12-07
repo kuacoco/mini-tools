@@ -9,8 +9,14 @@ function mapColor(value, role) {
 }
 function surface(value) { return mapColor(value, 'bg'); }
 function accent(value) { return mapColor(value, 'accent'); }
+function categoryBadge(value, theme) {
+  if (theme !== 'dark') return surface(value);
+  var hex = (value || '').toLowerCase();
+  if (hex.length !== 7 || hex.charAt(0) !== '#') return '#c8b3e8';
+  return 'var(--theme-accent-' + hex.slice(1) + ',#c8b3e8)';
+}
 function icon(value, dark) {
   if (!value || dark !== 'dark' || value.indexOf('/pages/statics/') !== 0) return value;
   return value.replace('.svg', '-dark.svg');
 }
-module.exports = { surface: surface, accent: accent, icon: icon };
+module.exports = { surface: surface, accent: accent, categoryBadge: categoryBadge, icon: icon };

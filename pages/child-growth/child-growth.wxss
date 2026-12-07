@@ -144,3 +144,13 @@ page { height: 100vh; display: flex; flex-direction: column; background: var(--t
 .source-paragraph { display: block; margin-bottom: 22rpx; color: var(--theme-ink-686377,#686377); font-size: 25rpx; line-height: 1.85; }
 
 .theme-dark .child-avatar { border: 2rpx solid #ad9dbf; color: #f0e4ff; }
+
+.theme-dark .growth-page .child-tab.is-selected,
+.theme-dark .growth-page .primary-button { background: #c8b3e8; color: #261a36; }
+.theme-dark .growth-page .primary-button text { color: #261a36; }
+.theme-dark .child-avatar { background: #524167; border-color: #c2aedb; }
+.theme-dark .legend-band { background: #6eab99; }
+.theme-dark .legend-band--weight { background: #c9947d; }
+.theme-dark .legend-line { border-top-color: #c7b8d4; }
+.theme-dark .legend-dot { border-color: #90cbb9; }
+.theme-dark .legend-dot--weight { border-color: #e8b29b; }

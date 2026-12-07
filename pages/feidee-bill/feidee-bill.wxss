@@ -389,3 +389,6 @@ page {
 }
 
 .theme-dark .sheet-cat-arrow { color: #d7c8ef; }
+
+.theme-dark .sheet-cat-icon { border-color: #e3d2f3; }
+.theme-dark .sheet-cat-icon-text { color: #221a2b; }

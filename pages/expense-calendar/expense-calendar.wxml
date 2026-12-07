@@ -60,7 +60,7 @@
 
 				<view class="calendar-instruction">
 					<view class="calendar-instruction-dot"></view>
-					<text class="calendar-instruction-text">颜色越深，当天支出越高</text>
+					<text class="calendar-instruction-text">{{theme === 'dark' ? '粉色越亮，当天支出越高' : '颜色越深，当天支出越高'}}</text>
 				</view>
 
 				<view class="week-header">

@@ -174,3 +174,11 @@
   font-weight: 650;
 }
 
+
+.theme-dark .period-badge { background: #423653; border: 1rpx solid #9984b5; }
+.theme-dark .period-badge-dot { background: #dbc3f5; }
+.theme-dark .period-badge-text { color: #f4eaff; }
+.theme-dark .quick-seg { background: #302a39; border: 1rpx solid #89799f; }
+.theme-dark .quick-seg-item { color: #f2eaf8; }
+.theme-dark .quick-seg-item.active { background: #c8b3e8; color: #261a36; }
+.theme-dark .month-pager-text { color: #f2eaf8; }

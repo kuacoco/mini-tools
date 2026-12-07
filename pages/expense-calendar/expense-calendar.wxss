@@ -407,3 +407,17 @@ page {
   background: var(--theme-bg-fff0f3,#fff0f3);
   color: var(--theme-ink-c65f77,#c65f77);
 }
+
+.theme-dark .active-days-badge { background: #423653; border-color: #9984b5; }
+.theme-dark .active-days-dot { background: #dbc3f5; }
+.theme-dark .day-cell { background: #302c35; border: 1rpx solid #766b7e; }
+.theme-dark .day-cell.is-placeholder { background: transparent; border-color: transparent; }
+.theme-dark .tone-swatch { border: 1rpx solid #b38da7; }
+.theme-dark .day-cell.tone-1, .theme-dark .tone-swatch--one { background: #503344; }
+.theme-dark .day-cell.tone-2, .theme-dark .tone-swatch--two { background: #754759; }
+.theme-dark .day-cell.tone-3, .theme-dark .tone-swatch--three { background: #d08aa3; }
+.theme-dark .day-cell.tone-4, .theme-dark .tone-swatch--four { background: #f3b5c8; }
+.theme-dark .day-cell.tone-1 .day-number, .theme-dark .day-cell.tone-1 .day-amount,
+.theme-dark .day-cell.tone-2 .day-number, .theme-dark .day-cell.tone-2 .day-amount { color: #fff2f7; }
+.theme-dark .day-cell.tone-3 .day-number, .theme-dark .day-cell.tone-3 .day-amount,
+.theme-dark .day-cell.tone-4 .day-number, .theme-dark .day-cell.tone-4 .day-amount { color: #281824; }
