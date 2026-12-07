@@ -1,5 +1,6 @@
-<page-meta page-style="{{themeStyle}}" />
+<page-meta page-style="{{pageNativeStyle}}" />
 <wxs src="../../utils/theme-style.wxs" module="themeDisplay" />
+<view class="theme-root theme-{{theme}}" style="{{themeStyle}}">
 <navigation-bar title="消费日历" home-url="/pages/index/index" background="var(--theme-bg-f7f5ff,#f7f5ff)" color="var(--theme-ink-30314a,#30314a)" />
 <page-loader label="消费日历" ready="{{ pageReady }}" />
 
@@ -97,4 +98,6 @@
 
 		</view>
 	</scroll-view>
+</view>
+
 </view>

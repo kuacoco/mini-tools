@@ -11,3 +11,5 @@
 } 
 
 .theme-placeholder-dark { color: var(--theme-ink-9290a6,#9290a6); }
+
+.theme-root { display: flex; flex-direction: column; flex: 1; height: 100%; min-height: 0; }

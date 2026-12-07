@@ -1,5 +1,5 @@
 <wxs src="../../utils/theme-style.wxs" module="themeDisplay" />
-<view class="checkin-calendar">
+<view class="checkin-calendar" style="{{themeVariables}}">
 	<view class="calendar-card">
 		<view class="calendar-topline">
 			<view class="calendar-title-wrap">

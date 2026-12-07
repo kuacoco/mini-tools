@@ -1,4 +1,4 @@
-<view class="chart-shell">
+<view class="chart-shell" style="{{themeVariables}}">
   <canvas type="2d" id="growth-canvas" class="growth-canvas" bindtouchstart="onTouch" aria-label="{{ model.metric === 'height' ? '身高' : '体重' }}成长曲线，详细数值可在下方时间线查看" />
   <view wx:if="{{ selected }}" class="chart-readout" aria-live="polite">
     <text>{{ selected.date }} · {{ selected.ageText }}</text>

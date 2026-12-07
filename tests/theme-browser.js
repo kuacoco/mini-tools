@@ -39,18 +39,21 @@ function dataFor(route) {
   return { ...JSON.parse(JSON.stringify(definition.data)), ...fixtures }
 }
 function html(route, data, scene) {
-  const bundle = { markup: markup(route + '.wxml'), theme: read('utils/theme.js'), tokens: require('../utils/theme-tokens'), data }
+  const bundle = { markup: markup(route + '.wxml'), theme: read('utils/theme.js'), tokens: require('../utils/theme-tokens'), data, homeCode: route === 'pages/index/index' ? read(route + '.js') : null }
   return `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><style>
   *{box-sizing:border-box}html,body{margin:0;height:100%;font-family:sans-serif}body{display:block!important}#app{height:100%;display:flex;flex-direction:column}button,input{font:inherit}input{background:transparent;border:0}button{border:0}.mock-navigation{min-height:60px;display:flex;align-items:center;padding:0 18px;background:var(--theme-bg-f7f5ff,#f7f5ff);color:var(--theme-ink-393a52,#393a52)}scroll-view{overflow:auto}
   ${css('app.wxss')}${css(route + '.wxss')}
   </style><main id="app"></main><script>
   const bundle=${JSON.stringify(bundle).replace(/</g, '\\u003c')};
-  window.wx={getAppBaseInfo:()=>({theme:'light'}),getStorageSync:()=>'',setStorageSync(){},onThemeChange:callback=>window.systemChange=callback};
+  window.systemTheme='light';window.wx={getAppBaseInfo:()=>({theme:window.systemTheme}),getStorageSync:()=>'',setStorageSync(){},onThemeChange:callback=>window.systemChange=callback};
   function moduleValue(code,require){const module={exports:{}};new Function('module','require',code)(module,require);return module.exports}
   window.themeApi=moduleValue(bundle.theme,()=>bundle.tokens);
   const themeDisplay=moduleValue(${JSON.stringify(read('utils/theme-style.wxs'))},()=>({}));
   function getRegExp(source,flags){return new RegExp(source,flags)}
-  const page={data:bundle.data,setData(values){Object.assign(this.data,values);render()}};window.page=page;
+  let page;
+  function setData(values){Object.assign(this.data,values);render()}
+  if(bundle.homeCode){window.Page=value=>{page=value;page.setData=setData};new Function('require',bundle.homeCode)(name=>name.endsWith('/theme')?window.themeApi:{isPrivilegedUser:async()=>true});Object.assign(page.data,bundle.data)}
+  else page={data:bundle.data,setData};window.page=page;
   ${renderer}
   window.themeApi.subscribe(next=>page.setData(next));
   </script></html>`
@@ -71,7 +74,8 @@ async function main() {
         await page.goto('about:blank')
         await page.setContent(html(route, data, scene))
         for (const mode of ['light', 'dark']) {
-          await page.evaluate(mode => window.themeApi.setThemeMode(mode), mode)
+          if (name === 'index') await page.getByRole('button', { name: mode === 'dark' ? '夜间主题' : '日间主题', exact: true }).click()
+          else await page.evaluate(mode => window.themeApi.setThemeMode(mode), mode)
           await page.waitForTimeout(950)
           assert.equal(await page.evaluate(() => window.page.data.theme), mode)
           assert.ok(await page.locator('#app').innerText(), `${route} ${scene}`)
@@ -83,6 +87,14 @@ async function main() {
             assert.deepEqual(bright, [], `${route} ${scene}: bright surfaces in dark mode`)
           }
           await page.screenshot({ path: path.join(artifacts, `${name}-${scene}-${mode}.png`) })
+        }
+        if (name === 'index') {
+          await page.getByRole('button', { name: '跟随系统主题', exact: true }).click()
+          await page.evaluate(() => { window.systemTheme='dark'; window.systemChange({theme:'dark'}) })
+          assert.equal(await page.evaluate(() => window.page.data.theme), 'dark')
+          await page.evaluate(() => { window.systemTheme='light'; window.systemChange({theme:'light'}) })
+          assert.equal(await page.evaluate(() => window.page.data.theme), 'light')
+          assert.ok(await page.getByText('外观 · 跟随系统', { exact: true }).isVisible())
         }
         assert.deepEqual(errors, [], route)
         results.push(`${name}/${scene}`)

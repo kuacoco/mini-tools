@@ -1,5 +1,6 @@
-<page-meta page-style="{{themeStyle}}" />
+<page-meta page-style="{{pageNativeStyle}}" />
 <wxs src="../../utils/theme-style.wxs" module="themeDisplay" />
+<view class="theme-root theme-{{theme}}" style="{{themeStyle}}">
 <navigation-bar title="消费账单" />
 <page-loader label="消费账单" ready="{{ pageReady }}" />
 
@@ -107,4 +108,6 @@
 			<view class="bill-list-bottom-space"></view>
 		</block>
 	</scroll-view>
+</view>
+
 </view>

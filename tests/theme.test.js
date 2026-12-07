@@ -68,7 +68,8 @@ test('every registered page participates and no component style owner is omitted
     const js = fs.readFileSync(path.join(root, route + '.js'), 'utf8')
     const wxml = fs.readFileSync(path.join(root, route + '.wxml'), 'utf8')
     assert.match(js, /Page\(themedPage\(/, route)
-    assert.match(wxml, /^<page-meta page-style="{{themeStyle}}"/, route)
+    assert.match(wxml, /^<page-meta page-style="{{pageNativeStyle}}"/, route)
+    assert.match(wxml, /class="theme-root theme-{{theme}}" style="{{themeStyle}}"/, route)
   }
   for (const name of fs.readdirSync(path.join(root, 'components'))) {
     const js = fs.readFileSync(path.join(root, 'components', name, 'index.js'), 'utf8')
@@ -137,4 +138,22 @@ test('all original tool and share routes are preserved across on-demand packages
     'pages/course/course', 'pages/course-detail/course-detail', 'pages/qing-calendar/qing-calendar',
     'pages/location/location', 'pages/admin/admin',
   ])
+})
+
+test('real button/picker handlers immediately update the current page, even before subscription', () => {
+  const m = manager('system', 'light')
+  const page = m.api.themedPage({ data: { draft: '保留未保存输入' } })
+  page.setData = values => Object.assign(page.data, values)
+  page.onThemeModeChange({ currentTarget: { dataset: { mode: 'dark' } }, detail: {} })
+  assert.equal(page.data.themeModeLabel, '夜间')
+  assert.equal(page.data.theme, 'dark')
+  assert.ok(page.data.themeStyle.includes('--theme-bg-f7f5ff:#17151f'))
+  assert.equal(page.data.draft, '保留未保存输入')
+  page.onThemeModeChange({ detail: { value: '1' } })
+  assert.equal(page.data.theme, 'light')
+  page.onThemeModeChange({ currentTarget: { dataset: { mode: 'system' } }, detail: {} })
+  page.onLoad()
+  m.api.handleThemeChange({ theme: 'dark' })
+  assert.equal(page.data.theme, 'dark')
+  assert.equal(page.data.themeMode, 'system')
 })

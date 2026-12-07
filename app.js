@@ -1,6 +1,7 @@
-const { initTheme, refreshTheme, applyNativeTheme } = require('./utils/theme')
+const { initTheme, refreshTheme, applyNativeTheme, handleThemeChange } = require('./utils/theme')
 // app.js
 App({
+  onThemeChange(event) { handleThemeChange(event) },
   onShow() { refreshTheme(); applyNativeTheme() },
   onLaunch() {
     initTheme()

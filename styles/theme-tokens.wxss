@@ -1,4 +1,4 @@
-/* Generated light defaults; page-meta applies the selected theme to the page. */
+/* Generated light defaults; themed view roots apply the selected variables. */
 page {
   --theme-bg-000000-a0_06: rgba(0, 0, 0, 0.06);
   --theme-bg-000000-a0_5: rgba(0, 0, 0, 0.5);

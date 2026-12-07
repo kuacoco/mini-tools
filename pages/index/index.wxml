@@ -1,14 +1,20 @@
-<page-meta page-style="{{themeStyle}}" />
+<page-meta page-style="{{pageNativeStyle}}" />
 <wxs src="../../utils/theme-style.wxs" module="themeDisplay" />
+<view class="theme-root theme-{{theme}}" style="{{themeStyle}}">
 <navigation-bar title="小工具" back="{{false}}" />
 <scroll-view class="home-scroll" scroll-y enhanced bounces="{{ false }}" show-scrollbar="{{ false }}">
 	<view class="home-page">
 		<view class="page-glow page-glow--left"></view>
 		<view class="page-glow page-glow--right"></view>
 
-        <view class="theme-picker-row"><picker class="theme-picker" mode="selector" range="{{['跟随系统', '日间', '夜间']}}" value="{{themeModeIndex}}" bindchange="onThemeModeChange" aria-label="选择外观主题">
-            <view class="theme-picker-trigger" hover-class="theme-picker-pressed"><text>外观 · {{themeModeLabel}}</text><text aria-hidden="true">⌄</text></view>
-        </picker></view>
+        <view class="theme-picker-row">
+            <text class="theme-picker-label">外观 · {{themeModeLabel}}</text>
+            <view class="theme-options" role="group" aria-label="外观主题">
+                <button class="theme-option {{themeMode === 'system' ? 'is-selected' : ''}}" data-mode="system" bindtap="onThemeModeChange" hover-class="theme-picker-pressed" aria-label="跟随系统主题" aria-pressed="{{themeMode === 'system'}}"><text>跟随系统</text></button>
+                <button class="theme-option {{themeMode === 'light' ? 'is-selected' : ''}}" data-mode="light" bindtap="onThemeModeChange" hover-class="theme-picker-pressed" aria-label="日间主题" aria-pressed="{{themeMode === 'light'}}"><text>日间</text></button>
+                <button class="theme-option {{themeMode === 'dark' ? 'is-selected' : ''}}" data-mode="dark" bindtap="onThemeModeChange" hover-class="theme-picker-pressed" aria-label="夜间主题" aria-pressed="{{themeMode === 'dark'}}"><text>夜间</text></button>
+            </view>
+        </view>
 
 		<view class="tool-section-intro">
 			<view class="intro-orbit intro-orbit--top"></view>
@@ -82,3 +88,5 @@
 		</view>
 	</view>
 </scroll-view>
+
+</view>

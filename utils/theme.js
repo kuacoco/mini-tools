@@ -21,19 +21,22 @@ function initTheme() {
   initialized = true
   try { const stored = wx.getStorageSync(STORAGE_KEY); if (MODES.includes(stored)) mode = stored } catch (_) {}
   systemTheme = readSystemTheme()
-  if (typeof wx.onThemeChange === 'function') wx.onThemeChange(event => {
-    systemTheme = event.theme === 'dark' ? 'dark' : 'light'
-    publish()
-  })
+  if (typeof wx.onThemeChange === 'function') wx.onThemeChange(handleThemeChange)
+}
+function handleThemeChange(event) {
+  if (!event || !['light', 'dark'].includes(event.theme)) return
+  systemTheme = event.theme
+  publish()
 }
 function state() {
   initTheme()
   const theme = mode === 'system' ? systemTheme : mode
   if (!cached || cached.theme !== theme || cached.themeMode !== mode) {
     const index = theme === 'dark' ? 1 : 0
-    const themeStyle = Object.keys(tokens).map(key => `--${key}:${tokens[key][index]}`).join(';')
-      + `;background-color:${theme === 'dark' ? '#17151f' : '#f7f5ff'};color:${theme === 'dark' ? '#eeeaf5' : '#30314a'}`
-    cached = { theme, themeMode: mode, themeModeIndex: MODES.indexOf(mode), themeModeLabel: LABELS[MODES.indexOf(mode)], themeStyle }
+    const themeVariables = Object.keys(tokens).map(key => `--${key}:${tokens[key][index]}`).join(';')
+    const pageNativeStyle = `background-color:${theme === 'dark' ? '#17151f' : '#f7f5ff'};color:${theme === 'dark' ? '#eeeaf5' : '#30314a'}`
+    const themeStyle = themeVariables + ';' + pageNativeStyle
+    cached = { theme, themeMode: mode, themeModeIndex: MODES.indexOf(mode), themeModeLabel: LABELS[MODES.indexOf(mode)], themeStyle, themeVariables, pageNativeStyle }
   }
   return cached
 }
@@ -48,6 +51,9 @@ function publish() {
   cached = null
   const next = state()
   listeners.forEach(listener => listener(next))
+  if (typeof getCurrentPages === 'function') getCurrentPages().forEach(page => {
+    if (page.data.themeStyle !== next.themeStyle || page.data.themeMode !== next.themeMode) page.setData(next)
+  })
   applyNativeTheme()
 }
 function setThemeMode(next) {
@@ -86,7 +92,13 @@ function themedPage(options) {
       if (this._unsubscribeTheme) this._unsubscribeTheme()
       return onUnload && onUnload.apply(this, args)
     },
-    onThemeModeChange(event) { setThemeMode(MODES[Number(event.detail.value)]) },
+    onThemeModeChange(event) {
+      const selected = event.currentTarget && event.currentTarget.dataset && event.currentTarget.dataset.mode
+      const next = selected || MODES[Number(event.detail && event.detail.value)]
+      if (!MODES.includes(next)) return
+      setThemeMode(next)
+      this.setData(state())
+    },
   }
 }
-module.exports = { initTheme, state, subscribe, refreshTheme, setThemeMode, themedPage, applyNativeTheme }
+module.exports = { initTheme, state, subscribe, refreshTheme, setThemeMode, themedPage, applyNativeTheme, handleThemeChange }

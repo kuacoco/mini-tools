@@ -1,5 +1,6 @@
-<page-meta page-style="{{themeStyle}}" />
+<page-meta page-style="{{pageNativeStyle}}" />
 <wxs src="../../utils/theme-style.wxs" module="themeDisplay" />
+<view class="theme-root theme-{{theme}}" style="{{themeStyle}}">
 <navigation-bar title="" home-url="/pages/index/index">
 	<view slot="center" class="nav-title-trigger" bindtap="onToggleCalendarDropdown">
 		<text class="nav-title-text">青青日历</text>
@@ -238,4 +239,6 @@
 			</view>
 		</view>
 	</view>
+</view>
+
 </view>

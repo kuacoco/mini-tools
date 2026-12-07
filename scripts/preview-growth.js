@@ -14,7 +14,7 @@ const bundle = {
   markup: read('pages/child-growth/child-growth.wxml'),
 }
 function css(source) { return source.replace(/(\d*\.?\d+)rpx/g, (_, n) => `${Number(n) / 2}px`).replace(/(^|\n)page(?=\s*\{)/g, '$1body').replace(/\btext(?=\s*\{)/g, 'span') }
-const style = css(read('styles/theme-tokens.wxss') + read('pages/child-growth/child-growth.wxss') + read('components/growth-chart/index.wxss'))
+const style = css(read('app.wxss').replace(/@import[^;]+;/g, '') + read('styles/theme-tokens.wxss') + read('pages/child-growth/child-growth.wxss') + read('components/growth-chart/index.wxss'))
 const runtime = String.raw`
 const clock = '2026-11-18';
 let profileRows = [{id:'child_001', name:'小满', birthday:'2022-03-08', sex:'girl', revision:1, locked:true}, {id:'child_002', name:'小禾', birthday:'2025-07-12', sex:'boy', revision:1}];

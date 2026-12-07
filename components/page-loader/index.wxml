@@ -2,7 +2,7 @@
   wx:if="{{ visible }}"
   class="page-loader {{ leaving ? 'is-leaving' : '' }}"
   catchtouchmove="noop"
->
+ style="{{themeVariables}}">
   <view class="loader-glow loader-glow--left"></view>
   <view class="loader-glow loader-glow--right"></view>
   <view class="loader-content">
