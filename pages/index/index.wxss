@@ -422,3 +422,15 @@ page {
 .theme-dark .tool-item--qing-calendar .tool-card-mark-fill { background: #81c2b0; }
 .theme-dark .tool-item--location .tool-card-mark-fill { background: #c4a0d3; }
 .theme-dark .tool-item--child-growth .tool-card-mark-fill { background: #a8bc8c; }
+
+/* Match the loading emblem on dark surfaces. */
+.theme-dark .toolbox-mark { background: #302d35; border-color: #9b919f; }
+.theme-dark .toolbox-square--pink { background: #f17391; }
+.theme-dark .toolbox-square--yellow { background: #f5b83e; }
+.theme-dark .toolbox-square--blue { background: #55a6e9; }
+.theme-dark .toolbox-square--purple { background: #9274ef; }
+
+.theme-dark .footer-color { border-color: #615a64; }
+.theme-dark .footer-color--pink { background: #ce6b84; }
+.theme-dark .footer-color--yellow { background: #c69a4d; }
+.theme-dark .footer-color--blue { background: #518cbb; }
