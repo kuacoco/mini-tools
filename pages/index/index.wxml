@@ -60,7 +60,7 @@
 				aria-label="{{ item.title }}"
 			>
 				<view class="tool-card-head">
-					<image class="tool-icon" src="{{ toolIconBaseUrl + item.id + '.png' }}" mode="aspectFit" aria-hidden="true" />
+					<image class="tool-icon" src="{{ toolIconBaseUrl + item.id + (theme === 'dark' ? '-dark.png' : '-light.png') }}" mode="aspectFit" aria-hidden="true" />
 					<text class="tool-title">{{ item.title }}</text>
 					<view class="tool-open">
 						<image class="tool-open-arrow" src="{{themeDisplay.icon('/pages/statics/arrow-right.svg', theme)}}" mode="aspectFit" />
