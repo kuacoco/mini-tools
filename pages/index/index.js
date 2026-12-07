@@ -58,6 +58,7 @@ const BASE_TOOL_LIST = [
 Page(themedPage({
   data: {
     toolIconBaseUrl: 'https://ccboxpicbeds.oss-cn-shanghai.aliyuncs.com/picbed/solid-',
+    pressedToolPath: '',
     toolList: BASE_TOOL_LIST,
     toolGroups: [{ id: 'life', title: '生活工具', items: BASE_TOOL_LIST }],
   },
@@ -76,9 +77,21 @@ Page(themedPage({
 
   onToolTap(e) {
     const path = e.currentTarget.dataset.path
-    if (path) {
-      wx.navigateTo({ url: path })
-    }
+    if (!path || this.data.pressedToolPath) return
+
+    this.setData({ pressedToolPath: path }, () => {
+      this.toolTapTimer = setTimeout(() => {
+        this.toolTapTimer = null
+        wx.navigateTo({
+          url: path,
+          complete: () => this.setData({ pressedToolPath: '' }),
+        })
+      }, 120)
+    })
+  },
+
+  onUnload() {
+    clearTimeout(this.toolTapTimer)
   },
 
   onShareAppMessage() {

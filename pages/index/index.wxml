@@ -51,8 +51,9 @@
 			<view
 				wx:for="{{ group.items }}"
 				wx:key="id"
-				class="tool-item tool-item--{{ item.id }}"
+				class="tool-item tool-item--{{ item.id }} {{ pressedToolPath === item.path ? 'tool-item--active' : '' }}"
 				hover-class="tool-item--active"
+				hover-start-time="0"
 				hover-stay-time="80"
 				data-path="{{ item.path }}"
 				bindtap="onToolTap"

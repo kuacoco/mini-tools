@@ -260,12 +260,12 @@ page {
   flex-direction: column;
   box-sizing: border-box;
   animation: tool-card-in 480ms cubic-bezier(0.22, 0.72, 0.28, 1) backwards;
-  transition: transform 160ms ease, opacity 160ms ease, box-shadow 160ms ease;
+  transition: transform 100ms ease, opacity 100ms ease, box-shadow 100ms ease;
 }
 
 .tool-item--active {
   opacity: 0.84;
-  transform: scale(0.975);
+  transform: scale(0.955);
   box-shadow: 0 7rpx 18rpx var(--theme-shadow-44376c-a0_08,rgba(68, 55, 108, 0.08));
 }
 
@@ -290,7 +290,10 @@ page {
   flex: 0 0 52rpx;
   width: 52rpx;
   height: 52rpx;
+  transition: transform 100ms ease;
 }
+
+.tool-item--active .tool-icon { transform: translateY(3rpx) scale(0.92); }
 
 .tool-title {
   margin-top: 10rpx;
@@ -395,7 +398,7 @@ page {
 @keyframes tool-card-in {
   from {
     opacity: 0;
-    transform: translateY(24rpx) scale(0.975);
+    transform: translateY(24rpx) scale(0.955);
   }
 
   to {
