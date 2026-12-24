@@ -332,13 +332,6 @@ page {
   letter-spacing: -1rpx;
 }
 
-.summary-overrun {
-  margin-top: 10rpx;
-  font-size: 22rpx;
-  line-height: 1.3;
-  color: var(--theme-ink-9292a6,#9292a6);
-}
-
 .summary-side {
   width: 248rpx;
   padding-left: 26rpx;
@@ -531,7 +524,6 @@ page {
   font-weight: 600;
 }
 
-.summary-overrun.over,
 .group-metric-value.over {
   color: var(--theme-ink-cf667d,#cf667d);
 }
