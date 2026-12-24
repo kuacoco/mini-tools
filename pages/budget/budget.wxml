@@ -35,6 +35,7 @@
 										<view class="summary-primary">
 											<text class="summary-label">本月总预算</text>
 											<text class="summary-primary-value">¥{{ sum.totalBudgetText }}</text>
+											<text class="summary-overrun {{ sum.hasOverrun ? 'over' : '' }}">分类超支合计 ¥{{ sum.overrunText }}</text>
 										</view>
 										<view class="summary-side">
 											<view class="summary-side-item">

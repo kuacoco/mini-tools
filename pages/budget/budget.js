@@ -29,9 +29,13 @@ const COLOR_PALETTE = [
 function summarizeBudgetList(list, monthKey) {
   let totalBudget = 0
   let totalUsed = 0
+  let overrunCents = 0
   ;(list || []).forEach((item) => {
-    totalBudget += Number(item.totalAmount || 0)
-    totalUsed += Number(item.usedAmount || 0)
+    const budget = Number(item.totalAmount || 0)
+    const used = Number(item.usedAmount || 0)
+    totalBudget += budget
+    totalUsed += used
+    overrunCents += Math.max(0, Math.round(used * 100) - Math.round(budget * 100))
   })
   const remain = totalBudget - totalUsed
   return {
@@ -39,6 +43,8 @@ function summarizeBudgetList(list, monthKey) {
     monthLabel: getMonthLabel(monthKey),
     totalBudgetText: formatAmount(totalBudget),
     totalUsedText: formatAmount(totalUsed),
+    overrunText: formatAmount(overrunCents / 100),
+    hasOverrun: overrunCents > 0,
     remainText: formatAmount(remain),
   }
 }
