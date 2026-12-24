@@ -29,14 +29,16 @@ const COLOR_PALETTE = [
 function summarizeBudgetList(list, monthKey) {
   let totalBudget = 0
   let totalUsed = 0
-  let overrunCents = 0
   ;(list || []).forEach((item) => {
     const budget = Number(item.totalAmount || 0)
     const used = Number(item.usedAmount || 0)
     totalBudget += budget
     totalUsed += used
-    overrunCents += Math.max(0, Math.round(used * 100) - Math.round(budget * 100))
   })
+  let overrunCents = 0
+  for (const group of groupBudgetItems(list)) {
+    overrunCents += Math.max(0, -group.remainCents)
+  }
   const remain = totalBudget - totalUsed
   return {
     monthKey,
@@ -49,7 +51,7 @@ function summarizeBudgetList(list, monthKey) {
   }
 }
 
-function buildBudgetGroups(list) {
+function groupBudgetItems(list) {
   const groupMap = new Map()
   ;(list || []).forEach((item) => {
     const parentName = String(item.parentCategoryName || '').trim()
@@ -74,8 +76,15 @@ function buildBudgetGroups(list) {
     group.usedAmount += Number(item.usedAmount || 0)
   })
 
-  return Array.from(groupMap.values()).map((group, index) => {
-    const remain = group.totalAmount - group.usedAmount
+  return Array.from(groupMap.values(), group => ({
+    ...group,
+    remainCents: Math.round(group.totalAmount * 100) - Math.round(group.usedAmount * 100),
+  }))
+}
+
+function buildBudgetGroups(list) {
+  return groupBudgetItems(list).map((group, index) => {
+    const remain = group.remainCents / 100
     const rawPercent =
       group.totalAmount <= 0 ? 0 : (group.usedAmount / group.totalAmount) * 100
     const percent = Math.max(0, Math.min(100, rawPercent))

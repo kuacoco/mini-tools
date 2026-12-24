@@ -38,16 +38,18 @@ function budgetPage(storage, wxOverrides, DateClass) {
   }, wxOverrides, DateClass)
 }
 
-test('分类超支按月累计，结余不抵扣其他分类的超支', async () => {
+test('一级分类内结余抵扣超支，跨一级分类只累加超支', async () => {
   const page = budgetPage({
     getMonthBudgetList: async (month) => month === '2026-10' ? [
       { parentCategoryName: '饮食', totalAmount: 100, usedAmount: 112.34 },
       { parentCategoryName: '饮食', totalAmount: 200, usedAmount: 50 },
       { parentCategoryName: '交通', totalAmount: 0, usedAmount: 5.67 },
+      { parentCategoryName: '居家', totalAmount: 30, usedAmount: 42 },
+      { parentCategoryName: '居家', totalAmount: 10, usedAmount: 5 },
     ] : [],
   })
   await page.onLoad()
-  assert.deepEqual(plain(page.data.summarySwipe.map(item => item.overrunText)), ['0', '18.01', '0'])
+  assert.deepEqual(plain(page.data.summarySwipe.map(item => item.overrunText)), ['0', '12.67', '0'])
 })
 
 test('预算汇总和日均金额使用实际余额，历史月份不显示当月提示', async () => {
