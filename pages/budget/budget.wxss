@@ -418,7 +418,7 @@ page {
 
 .group-summary {
   padding: 16rpx 28rpx 14rpx;
-  background: #f1effa;
+  background: #e6e1f5;
 }
 
 .theme-dark .group-summary {
