@@ -100,7 +100,7 @@
 							</view>
 						</view>
 						<view class="group-progress-row">
-							<text class="group-amounts">已用 ¥{{ group.usedText }} / 预算 ¥{{ group.totalText }}</text>
+							<text class="group-amounts">¥{{ group.usedText }} / ¥{{ group.totalText }}</text>
 							<view class="progress-track group-progress" style="background: {{ themeDisplay.surface(group.trackColor) }}">
 								<view class="progress-fill" style="width: {{ group.barWidth }}; background: {{ themeDisplay.accent(group.barColor) }}"></view>
 							</view>
@@ -131,7 +131,7 @@
 									<text class="child-remain {{ child.isOver ? 'over' : '' }}">{{ child.isOver ? '超支' : '剩余' }} ¥{{ child.remainText }}</text>
 								</view>
 								<view class="amount-row">
-									<text class="child-amounts">已用 ¥{{ child.usedText }} / 预算 ¥{{ child.totalText }}</text>
+									<text class="child-amounts">¥{{ child.usedText }} / ¥{{ child.totalText }}</text>
 									<text class="child-percent">{{ child.percentText }}</text>
 								</view>
 								<view class="progress-track child-progress" style="background: {{ themeDisplay.surface(child.trackColor) }}">
