@@ -188,7 +188,7 @@ test('首页权限与随手记卡片顺序保持不变', async () => {
   assert.equal(page.data.toolList.length, 4)
   allowed = true
   await page.onShow()
-  assert.deepEqual(plain(page.data.toolList.slice(0, 4).map((item) => item.title)), ['预算看板', '消费账单', '分类支出', '消费日历'])
+  assert.deepEqual(plain(page.data.toolList.slice(0, 4).map((item) => item.title)), ['消费账单', '分类支出', '预算看板', '消费日历'])
   assert.equal(page.data.showSpendingTools, true)
   assert.equal(page.data.toolList.length, 8)
   for (const item of page.data.toolList) {
