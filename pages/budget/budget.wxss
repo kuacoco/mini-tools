@@ -592,7 +592,7 @@ page {
 .budget-item {
   position: relative;
   background: var(--theme-bg-ffffff,#fff);
-  padding: 19rpx 32rpx 19rpx 48rpx;
+  padding: 27rpx 32rpx 27rpx 48rpx;
   transition: transform 0.18s ease;
 }
 
@@ -631,15 +631,15 @@ page {
 }
 
 .child-amounts {
-  flex: 0 1 258rpx;
+  flex: 1;
   min-width: 0;
   margin-right: 20rpx;
 }
 
-.amount-row .child-progress {
-  flex: 1;
-  min-width: 54rpx;
-  height: 8rpx;
+.budget-item .child-progress {
+  width: auto;
+  margin: 10rpx 0 0 26rpx;
+  height: 6rpx;
 }
 
 .child-percent {
