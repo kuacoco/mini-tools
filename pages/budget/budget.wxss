@@ -417,7 +417,7 @@ page {
 }
 
 .group-summary {
-  padding: 28rpx 28rpx 24rpx;
+  padding: 20rpx 28rpx 16rpx;
   background: linear-gradient(135deg, var(--theme-bg-fcfaff-a0_98,rgba(252, 250, 255, 0.98)), var(--theme-bg-f7f7fd-a0_96,rgba(247, 247, 253, 0.96)));
   border-bottom: 1rpx solid var(--theme-line-7268a0-a0_09,rgba(114, 104, 160, 0.09));
 }
@@ -443,29 +443,25 @@ page {
 .group-accent {
   flex: none;
   width: 10rpx;
-  height: 58rpx;
-  margin-right: 18rpx;
+  height: 36rpx;
+  margin-right: 14rpx;
   border-radius: 999rpx;
   box-shadow: 0 6rpx 14rpx var(--theme-shadow-4a4176-a0_12,rgba(74, 65, 118, 0.12));
 }
 
-.group-title-copy {
-  min-width: 0;
-}
-
-.group-eyebrow {
-  display: block;
-  margin-bottom: 3rpx;
-  color: var(--theme-ink-a09eaf,#a09eaf);
-  font-size: 19rpx;
-  letter-spacing: 0.6rpx;
+.group-count {
+  flex: none;
+  margin-left: 14rpx;
+  color: var(--theme-ink-9292a6,#9292a6);
+  font-size: 20rpx;
 }
 
 .group-name {
   display: block;
-  max-width: 390rpx;
+  min-width: 0;
+  max-width: 370rpx;
   color: var(--theme-ink-303149,#303149);
-  font-size: 32rpx;
+  font-size: 30rpx;
   line-height: 44rpx;
   font-weight: 700;
   overflow: hidden;
@@ -485,8 +481,8 @@ page {
 
 .group-metrics {
   display: flex;
-  margin-top: 26rpx;
-  padding: 18rpx 0;
+  margin-top: 14rpx;
+  padding: 12rpx 0;
   border-top: 1rpx solid var(--theme-line-696588-a0_08,rgba(105, 101, 136, 0.08));
   border-bottom: 1rpx solid var(--theme-line-696588-a0_08,rgba(105, 101, 136, 0.08));
 }
@@ -513,7 +509,7 @@ page {
 }
 
 .group-metric-label {
-  margin-bottom: 7rpx;
+  margin-bottom: 4rpx;
   color: var(--theme-ink-9999aa,#9999aa);
   font-size: 20rpx;
 }
@@ -529,7 +525,7 @@ page {
 }
 
 .group-progress-row {
-  margin-top: 20rpx;
+  margin-top: 12rpx;
 }
 
 .group-progress {

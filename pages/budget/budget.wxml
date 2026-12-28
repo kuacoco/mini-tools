@@ -89,10 +89,8 @@
 						<view class="group-title-row">
 							<view class="group-identity">
 								<view class="group-accent" style="background: {{ themeDisplay.accent(group.barColor) }}"></view>
-								<view class="group-title-copy">
-									<text class="group-eyebrow">一级分类 · {{ group.items.length }} 项</text>
-									<text class="group-name">{{ group.name }}</text>
-								</view>
+								<text class="group-name">{{ group.name }}</text>
+								<text class="group-count">{{ group.items.length }} 项</text>
 							</view>
 							<view class="group-edit" data-key="{{ group.key }}" bindtap="onEditParentCategory">重命名</view>
 						</view>
