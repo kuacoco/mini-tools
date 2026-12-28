@@ -417,7 +417,7 @@ page {
 }
 
 .group-summary {
-  padding: 20rpx 28rpx 16rpx;
+  padding: 16rpx 28rpx 14rpx;
   background: linear-gradient(135deg, var(--theme-bg-fcfaff-a0_98,rgba(252, 250, 255, 0.98)), var(--theme-bg-f7f7fd-a0_96,rgba(247, 247, 253, 0.96)));
   border-bottom: 1rpx solid var(--theme-line-7268a0-a0_09,rgba(114, 104, 160, 0.09));
 }
@@ -425,14 +425,12 @@ page {
 .group-title-row,
 .group-identity,
 .group-progress-row,
-.child-name-wrap,
-.children-heading {
+.child-name-wrap {
   display: flex;
   align-items: center;
 }
 
-.group-title-row,
-.children-heading {
+.group-title-row {
   justify-content: space-between;
 }
 
@@ -481,40 +479,34 @@ page {
 
 .group-metrics {
   display: flex;
-  margin-top: 14rpx;
-  padding: 12rpx 0;
-  border-top: 1rpx solid var(--theme-line-696588-a0_08,rgba(105, 101, 136, 0.08));
-  border-bottom: 1rpx solid var(--theme-line-696588-a0_08,rgba(105, 101, 136, 0.08));
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 6rpx;
 }
 
 .group-metric {
-  flex: 1;
-  min-width: 0;
-  padding: 0 18rpx;
-  border-right: 1rpx solid var(--theme-line-696588-a0_09,rgba(105, 101, 136, 0.09));
-}
-
-.group-metric:first-child {
-  padding-left: 0;
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  margin-top: 4rpx;
+  padding-right: 12rpx;
+  box-sizing: border-box;
 }
 
 .group-metric-last {
   padding-right: 0;
-  border-right: none;
-}
-
-.group-metric-label,
-.group-metric-value {
-  display: block;
 }
 
 .group-metric-label {
-  margin-bottom: 4rpx;
+  flex: none;
+  margin-right: 8rpx;
   color: var(--theme-ink-9999aa,#9999aa);
   font-size: 20rpx;
 }
 
 .group-metric-value {
+  min-width: 0;
+  word-break: break-all;
   color: var(--theme-ink-41425b,#41425b);
   font-size: 25rpx;
   font-weight: 600;
@@ -525,7 +517,7 @@ page {
 }
 
 .group-progress-row {
-  margin-top: 12rpx;
+  margin-top: 6rpx;
 }
 
 .group-progress {
@@ -545,21 +537,6 @@ page {
 .group-children {
   padding: 20rpx;
   background: var(--theme-bg-f9f9fd-a0_66,rgba(249, 249, 253, 0.66));
-}
-
-.children-heading {
-  padding: 0 6rpx 16rpx;
-}
-
-.children-heading-title {
-  color: var(--theme-ink-686a82,#686a82);
-  font-size: 22rpx;
-  font-weight: 600;
-}
-
-.children-heading-hint {
-  color: var(--theme-ink-aaaaba,#aaaaba);
-  font-size: 19rpx;
 }
 
 .child-swipe-row {

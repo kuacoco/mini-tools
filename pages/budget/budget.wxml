@@ -117,10 +117,6 @@
 					</view>
 
 					<view class="group-children">
-						<view class="children-heading">
-							<text class="children-heading-title">二级预算明细</text>
-							<text class="children-heading-hint">点击可调整已使用额度</text>
-						</view>
 						<view wx:for="{{ group.items }}" wx:for-item="child" wx:key="id" class="swipe-row child-swipe-row">
 							<view class="swipe-action edit" data-id="{{ child.id }}" bindtap="onEditBudgetAction">编辑</view>
 							<view class="swipe-action delete" data-id="{{ child.id }}" bindtap="onDeleteBudgetAction">删除</view>
