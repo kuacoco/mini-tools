@@ -3,10 +3,10 @@ const { isPrivilegedUser } = require('../../utils/privileged-user')
 
 const PRIVILEGED_TOOL_LIST = [
   {
-    id: 'budget',
-    title: '预算看板',
-    desc: '按自然月追踪预算使用进度，支持快速录入',
-    path: '/pages/budget/budget',
+    id: 'category-expense',
+    title: '分类支出',
+    desc: '按分类查看支出分布，展开查看消费明细',
+    path: '/pages/category-expense/category-expense',
   },
   {
     id: 'spending-bill',
@@ -15,10 +15,10 @@ const PRIVILEGED_TOOL_LIST = [
     path: '/pages/feidee-bill/feidee-bill',
   },
   {
-    id: 'category-expense',
-    title: '分类支出',
-    desc: '按分类查看支出分布，展开查看消费明细',
-    path: '/pages/category-expense/category-expense',
+    id: 'budget',
+    title: '预算看板',
+    desc: '按自然月追踪预算使用进度，支持快速录入',
+    path: '/pages/budget/budget',
   },
   {
     id: 'spending-calendar',
