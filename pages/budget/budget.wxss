@@ -418,8 +418,13 @@ page {
 
 .group-summary {
   padding: 16rpx 28rpx 14rpx;
-  background: linear-gradient(135deg, var(--theme-bg-fcfaff-a0_98,rgba(252, 250, 255, 0.98)), var(--theme-bg-f7f7fd-a0_96,rgba(247, 247, 253, 0.96)));
-  border-bottom: 1rpx solid var(--theme-line-7268a0-a0_09,rgba(114, 104, 160, 0.09));
+  background: #f1effa;
+  border-bottom: 1rpx solid #dcd8ed;
+}
+
+.theme-dark .group-summary {
+  background: #35333d;
+  border-bottom-color: #514e5a;
 }
 
 .group-title-row,
@@ -535,8 +540,12 @@ page {
 }
 
 .group-children {
-  padding: 20rpx;
-  background: var(--theme-bg-f9f9fd-a0_66,rgba(249, 249, 253, 0.66));
+  padding: 16rpx 20rpx 16rpx 34rpx;
+  background: #fafafd;
+}
+
+.theme-dark .group-children {
+  background: #201f24;
 }
 
 .child-swipe-row {
