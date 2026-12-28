@@ -91,23 +91,16 @@
 							<view class="group-accent" style="background: {{ themeDisplay.accent(group.barColor) }}"></view>
 							<text class="group-name">{{ group.name }}</text>
 							<text class="group-count">{{ group.items.length }} 项</text>
-							<view class="group-chevron {{ collapsedGroups[group.key] ? 'is-collapsed' : '' }}" aria-hidden="true"></view>
-						</view>
-						<view class="group-metrics">
-							<view class="group-metric">
-								<text class="group-metric-label">预算</text>
-								<text class="group-metric-value">¥{{ group.totalText }}</text>
+							<view class="group-balance {{ group.isOver ? 'over' : '' }}">
+								<text class="group-balance-label">{{ group.isOver ? '超支' : '剩余' }}</text>
+								<text>¥{{ group.remainText }}</text>
 							</view>
-							<view class="group-metric">
-								<text class="group-metric-label">已使用</text>
-								<text class="group-metric-value">¥{{ group.usedText }}</text>
-							</view>
-							<view class="group-metric group-metric-last">
-								<text class="group-metric-label">{{ group.isOver ? '超支' : '剩余' }}</text>
-								<text class="group-metric-value {{ group.isOver ? 'over' : '' }}">¥{{ group.remainText }}</text>
+							<view class="group-chevron {{ collapsedGroups[group.key] ? 'is-collapsed' : '' }}" aria-hidden="true">
+								<view class="group-chevron-tip"></view>
 							</view>
 						</view>
 						<view class="group-progress-row">
+							<text class="group-amounts">已用 ¥{{ group.usedText }} / 预算 ¥{{ group.totalText }}</text>
 							<view class="progress-track group-progress" style="background: {{ themeDisplay.surface(group.trackColor) }}">
 								<view class="progress-fill" style="width: {{ group.barWidth }}; background: {{ themeDisplay.accent(group.barColor) }}"></view>
 							</view>

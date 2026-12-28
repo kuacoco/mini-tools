@@ -77,7 +77,7 @@ function buildBudgetGroups(list) {
       ...group,
       totalText: formatAmount(group.totalAmount),
       usedText: formatAmount(group.usedAmount),
-      remainText: formatAmount(remain),
+      remainText: formatAmount(Math.abs(remain)),
       percentText: `${Math.round(rawPercent)}%`,
       barWidth: `${percent}%`,
       barColor: color.main,
