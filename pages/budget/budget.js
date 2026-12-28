@@ -213,7 +213,7 @@ Page(themedPage({
         ...item,
         usedText: formatAmount(used),
         totalText: formatAmount(total),
-        remainText: formatAmount(remain),
+        remainText: formatAmount(Math.abs(remain)),
         percentText: `${Math.round(rawPercent)}%`,
         barWidth: `${percent}%`,
         barColor: color.main,

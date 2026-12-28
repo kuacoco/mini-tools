@@ -109,11 +109,11 @@
 					</view>
 
 					<view wx:if="{{ !collapsedGroups[group.key] }}" class="group-children">
-						<view wx:for="{{ group.items }}" wx:for-item="child" wx:key="id" class="swipe-row child-swipe-row">
+						<view wx:for="{{ group.items }}" wx:for-item="child" wx:key="id" class="swipe-row">
 							<view class="swipe-action edit" data-id="{{ child.id }}" bindtap="onEditBudgetAction">编辑</view>
 							<view class="swipe-action delete" data-id="{{ child.id }}" bindtap="onDeleteBudgetAction">删除</view>
 							<view
-								class="budget-item child-budget-item"
+								class="budget-item"
 								style="transform: translateX({{ child.offsetX }}px);"
 								data-id="{{ child.id }}"
 								catchtap="onBudgetTap"
@@ -122,6 +122,7 @@
 								bindtouchend="onItemTouchEnd"
 								bindtouchcancel="onItemTouchEnd"
 							>
+								<view wx:if="{{ index }}" class="child-divider"></view>
 								<view class="item-header">
 									<view class="child-name-wrap">
 										<view class="child-dot" style="background: {{ themeDisplay.accent(child.barColor) }}"></view>
@@ -130,12 +131,11 @@
 									<text class="child-remain {{ child.isOver ? 'over' : '' }}">{{ child.isOver ? '超支' : '剩余' }} ¥{{ child.remainText }}</text>
 								</view>
 								<view class="amount-row">
-									<text>预算 ¥{{ child.totalText }}</text>
-									<text>已用 ¥{{ child.usedText }}</text>
-									<text>{{ child.percentText }}</text>
-								</view>
-								<view class="progress-track" style="background: {{ themeDisplay.surface(child.trackColor) }}">
-									<view class="progress-fill" style="width: {{ child.barWidth }}; background: {{ themeDisplay.accent(child.barColor) }}"></view>
+									<text class="child-amounts">已用 ¥{{ child.usedText }} / ¥{{ child.totalText }}</text>
+									<view class="progress-track child-progress" style="background: {{ themeDisplay.surface(child.trackColor) }}">
+										<view class="progress-fill" style="width: {{ child.barWidth }}; background: {{ themeDisplay.accent(child.barColor) }}"></view>
+									</view>
+									<text class="child-percent">{{ child.percentText }}</text>
 								</view>
 							</view>
 						</view>
