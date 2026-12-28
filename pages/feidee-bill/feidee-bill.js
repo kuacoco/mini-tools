@@ -89,6 +89,8 @@ const { isPrivilegedUser } = require('../../utils/privileged-user')
 Page(themedPage({
   data: {
     headerKicker: 'TRANSACTION BILL',
+    dayPaging: false,
+    dayLabel: '',
     quickType: 'month',
     isPrivileged: false,
     isLoading: false,
@@ -126,7 +128,9 @@ Page(themedPage({
       }
 
       this.setData({
-        quickType: startDate === endDate && startDate === getCurrentDateString() ? 'today' : 'custom',
+        dayPaging: startDate === endDate,
+        dayLabel: startDate === endDate && startDate !== getCurrentDateString() ? startDate : '',
+        quickType: startDate === endDate ? 'today' : 'custom',
         monthValue: String(startDate).slice(0, 7),
         monthLabel: getMonthLabel(String(startDate).slice(0, 7)),
         startDate,
@@ -172,13 +176,15 @@ Page(themedPage({
   },
 
   async loadTransactions() {
-    if (this.data.isLoading) return
     const { startDate, endDate, categoryFilter } = this.data
     if (!startDate || !endDate) return
 
-    this.setData({ isLoading: true, sections: [] })
+    const requestId = (this.requestId || 0) + 1
+    this.requestId = requestId
+    this.setData({ isLoading: true, sections: [], rawTransactions: [], totalAmountText: '0' })
     try {
       const res = await fetchFeideeTransactions(startDate, endDate, categoryFilter)
+      if (this.requestId !== requestId) return
       const rawList = Array.isArray(res?.list) ? res.list : []
 
       const decorated = rawList.map((item) => ({
@@ -206,14 +212,21 @@ Page(themedPage({
         })
       }
     } catch (err) {
+      if (this.requestId !== requestId) return
       wx.showToast({ title: err?.message || '查询失败', icon: 'none' })
       this.setData({ sections: [], rawTransactions: [], totalAmount: 0, totalAmountText: '0' })
     } finally {
-      this.setData({ isLoading: false })
+      if (this.requestId === requestId) this.setData({ isLoading: false })
     }
   },
 
-  switchMonthByOffset(offset) {
+  switchPeriodByOffset(offset) {
+    if (this.data.dayPaging) {
+      const [year, month, day] = this.data.startDate.split('-').map(Number)
+      const date = new Date(year, month - 1, day + offset)
+      this.showDay(getMonthValue(date) + '-' + String(date.getDate()).padStart(2, '0'))
+      return
+    }
     const monthValue = getOffsetMonthValue(this.data.monthValue, offset)
     const { startDate, endDate } = calcMonthRangeByValue(monthValue)
     this.resetCollapsed()
@@ -228,23 +241,28 @@ Page(themedPage({
   },
 
   onPagePrevMonth() {
-    this.switchMonthByOffset(-1)
+    this.switchPeriodByOffset(-1)
   },
 
   onPageNextMonth() {
-    this.switchMonthByOffset(1)
+    this.switchPeriodByOffset(1)
   },
 
   onQuickToday() {
-    if (this.data.quickType === 'today') return
-    const today = getCurrentDateString()
+    this.showDay(getCurrentDateString())
+  },
+
+  showDay(date) {
+    if (this.data.dayPaging && this.data.startDate === date) return
     this.resetCollapsed()
     this.setData({
+      dayPaging: true,
+      dayLabel: date === getCurrentDateString() ? '' : date,
       quickType: 'today',
-      monthValue: today.slice(0, 7),
-      monthLabel: getMonthLabel(today.slice(0, 7)),
-      startDate: today,
-      endDate: today,
+      monthValue: date.slice(0, 7),
+      monthLabel: getMonthLabel(date.slice(0, 7)),
+      startDate: date,
+      endDate: date,
     })
     this.loadTransactions()
   },
@@ -254,6 +272,7 @@ Page(themedPage({
     const monthValue = getMonthValue()
     this.resetCollapsed()
     this.setData({
+      dayPaging: false,
       quickType: 'month',
       monthValue,
       monthLabel: getMonthLabel(monthValue),

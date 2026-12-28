@@ -18,7 +18,7 @@
 				</view>
 				<view class="period-badge">
 					<view class="period-badge-dot"></view>
-					<text class="period-badge-text">{{ quickType === 'today' ? '当天' : (quickType === 'month' ? '当月' : monthLabel) }}</text>
+					<text class="period-badge-text">{{ dayPaging && dayLabel ? dayLabel : quickType === 'today' ? '当天' : (quickType === 'month' ? '当月' : monthLabel) }}</text>
 				</view>
 			</view>
 
@@ -38,10 +38,10 @@
 				<view class="month-pager">
 					<view class="month-pager-btn" bindtap="onPagePrevMonth">
 						<image class="month-pager-arrow" src="{{themeDisplay.icon('/pages/statics/arrow-left.svg', theme)}}" mode="aspectFit" />
-						<text class="month-pager-text">上月</text>
+						<text class="month-pager-text">{{ dayPaging ? '前一天' : '上月' }}</text>
 					</view>
 					<view class="month-pager-btn" bindtap="onPageNextMonth">
-						<text class="month-pager-text">下月</text>
+						<text class="month-pager-text">{{ dayPaging ? '后一天' : '下月' }}</text>
 						<image class="month-pager-arrow" src="{{themeDisplay.icon('/pages/statics/arrow-right.svg', theme)}}" mode="aspectFit" />
 					</view>
 				</view>
