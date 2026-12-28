@@ -38,6 +38,27 @@ function budgetPage(storage, wxOverrides, DateClass) {
   }, wxOverrides, DateClass)
 }
 
+test('一级预算可独立折叠，同月刷新保留，切月展开', async () => {
+  const page = budgetPage({
+    getMonthBudgetList: async () => ['餐饮', '交通'].map(parentCategoryName => ({
+      parentCategoryName, totalAmount: 100, usedAmount: 10,
+    })),
+  })
+  await page.onLoad()
+  const [first, second] = page.data.budgetGroups
+  const tap = () => page.onToggleBudgetGroup({ currentTarget: { dataset: { key: first.key } } })
+  tap()
+  await page.refreshBudgetList()
+  assert.equal(page.data.collapsedGroups[first.key], true)
+  assert.ok(!page.data.collapsedGroups[second.key])
+  tap()
+  assert.equal(page.data.collapsedGroups[first.key], false)
+  tap()
+  page.data.monthKey = '2026-09'
+  await page.refreshBudgetList()
+  assert.ok(!page.data.collapsedGroups[first.key])
+})
+
 test('预算汇总和日均金额使用实际余额，历史月份不显示当月提示', async () => {
   const queried = []
   const page = budgetPage({

@@ -51,14 +51,6 @@ async function updateBudgetItem(monthKey, id, payload) {
   })
 }
 
-async function renameParentCategory(monthKey, oldName, nextName) {
-  return callBudgetCrud('renameParentCategory', {
-    monthKey,
-    oldName,
-    nextName,
-  })
-}
-
 async function deleteBudgetItem(monthKey, id) {
   await callBudgetCrud('deleteItem', {
     monthKey,
@@ -158,7 +150,6 @@ module.exports = {
   getMonthBudgetList,
   addBudgetItem,
   updateBudgetItem,
-  renameParentCategory,
   deleteBudgetItem,
   syncBudgetFromFeidee,
   listFeideeConfig,

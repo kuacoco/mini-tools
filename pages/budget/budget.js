@@ -4,7 +4,6 @@ const {
   getMonthBudgetList,
   addBudgetItem,
   updateBudgetItem,
-  renameParentCategory,
   deleteBudgetItem,
   syncBudgetFromFeidee,
   copyBudgetFromMonth,
@@ -107,6 +106,7 @@ Page(themedPage({
     currentPickerIndex: 0,
     budgetList: [],
     budgetGroups: [],
+    collapsedGroups: {},
     /** 上月 / 当月 / 下月 汇总，供 summary-card 内 swiper 滑动 */
     summarySwipe: [],
     swiperSummaryIndex: 1,
@@ -129,10 +129,6 @@ Page(themedPage({
     addKeyboardReset: 0,
     addInitialExpression: '0',
     editingBudgetId: '',
-    showParentPopup: false,
-    parentPopupClosing: false,
-    editingParentOldName: '',
-    editingParentName: '',
     showCopyPopup: false,
     copyBudgetItems: [],
     copySelectedCount: 0,
@@ -179,7 +175,6 @@ Page(themedPage({
     if (this.addPopupTimer) clearTimeout(this.addPopupTimer)
     if (this.fabMenuTimer) clearTimeout(this.fabMenuTimer)
     if (this.copyPopupTimer) clearTimeout(this.copyPopupTimer)
-    if (this.parentPopupTimer) clearTimeout(this.parentPopupTimer)
   },
 
   async refreshBudgetList() {
@@ -277,9 +272,19 @@ Page(themedPage({
       foodCategoryAvgWithoutTodayText,
     }
     if (monthChanged) {
+      patch.collapsedGroups = {}
       patch.summarySwiperKey = (this.data.summarySwiperKey || 0) + 1
     }
     this.setData(patch)
+  },
+
+  onToggleBudgetGroup(e) {
+    const { key } = e.currentTarget.dataset
+    const { collapsedGroups } = this.data
+    this.resetAllOffsets()
+    this.setData({
+      collapsedGroups: { ...collapsedGroups, [key]: !collapsedGroups[key] },
+    })
   },
 
   onToggleFabMenu() {
@@ -361,10 +366,6 @@ Page(themedPage({
   onClosePopup() {
     if (this.data.showFabMenu) {
       this.closeFabMenu()
-      return
-    }
-    if (this.data.showParentPopup) {
-      this.closeParentPopup()
       return
     }
     if (this.data.showAddPopup) {
@@ -500,43 +501,6 @@ Page(themedPage({
       editingBudgetId: id,
     })
     this.resetAllOffsets()
-  },
-
-  onEditParentCategory(e) {
-    const { key } = e.currentTarget.dataset
-    const group = this.data.budgetGroups.find((item) => item.key === key)
-    if (!group) return
-    if (this.parentPopupTimer) clearTimeout(this.parentPopupTimer)
-    this.setData({
-      showParentPopup: true,
-      parentPopupClosing: false,
-      editingParentOldName: group.name,
-      editingParentName: group.name,
-    })
-  },
-
-  onParentNameInput(e) {
-    this.setData({ editingParentName: e.detail.value })
-  },
-
-  async onSaveParentCategory() {
-    const nextName = String(this.data.editingParentName || '').trim()
-    if (!nextName) {
-      wx.showToast({ title: '请输入一级分类名称', icon: 'none' })
-      return
-    }
-    try {
-      const result = await renameParentCategory(
-        this.data.monthKey,
-        this.data.editingParentOldName,
-        nextName
-      )
-      this.closeParentPopup()
-      await this.refreshBudgetList()
-      wx.showToast({ title: `已更新${result.updated || 0}项`, icon: 'success' })
-    } catch (err) {
-      wx.showToast({ title: err.message || '更新失败', icon: 'none' })
-    }
   },
 
   onDeleteBudgetAction(e) {
@@ -721,20 +685,6 @@ Page(themedPage({
         nextData.editingBudgetId = ''
       }
       this.setData(nextData)
-    }, POPUP_ANIMATION_MS)
-  },
-
-  closeParentPopup() {
-    if (!this.data.showParentPopup) return
-    if (this.parentPopupTimer) clearTimeout(this.parentPopupTimer)
-    this.setData({ parentPopupClosing: true })
-    this.parentPopupTimer = setTimeout(() => {
-      this.setData({
-        showParentPopup: false,
-        parentPopupClosing: false,
-        editingParentOldName: '',
-        editingParentName: '',
-      })
     }, POPUP_ANIMATION_MS)
   },
 

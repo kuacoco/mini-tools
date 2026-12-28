@@ -85,14 +85,13 @@
 				</view>
 
 				<view wx:for="{{ budgetGroups }}" wx:for-item="group" wx:key="key" class="budget-group">
-					<view class="group-summary">
-						<view class="group-title-row">
-							<view class="group-identity">
-								<view class="group-accent" style="background: {{ themeDisplay.accent(group.barColor) }}"></view>
-								<text class="group-name">{{ group.name }}</text>
-								<text class="group-count">{{ group.items.length }} 项</text>
-							</view>
-							<view class="group-edit" data-key="{{ group.key }}" bindtap="onEditParentCategory">重命名</view>
+					<view class="group-summary" data-key="{{ group.key }}" bindtap="onToggleBudgetGroup"
+                        aria-role="button" aria-label="{{ group.name }}，{{ collapsedGroups[group.key] ? '展开' : '收起' }}二级预算">
+						<view class="group-identity">
+							<view class="group-accent" style="background: {{ themeDisplay.accent(group.barColor) }}"></view>
+							<text class="group-name">{{ group.name }}</text>
+							<text class="group-count">{{ group.items.length }} 项</text>
+							<view class="group-chevron {{ collapsedGroups[group.key] ? 'is-collapsed' : '' }}" aria-hidden="true"></view>
 						</view>
 						<view class="group-metrics">
 							<view class="group-metric">
@@ -116,7 +115,7 @@
 						</view>
 					</view>
 
-					<view class="group-children">
+					<view wx:if="{{ !collapsedGroups[group.key] }}" class="group-children">
 						<view wx:for="{{ group.items }}" wx:for-item="child" wx:key="id" class="swipe-row child-swipe-row">
 							<view class="swipe-action edit" data-id="{{ child.id }}" bindtap="onEditBudgetAction">编辑</view>
 							<view class="swipe-action delete" data-id="{{ child.id }}" bindtap="onDeleteBudgetAction">删除</view>
@@ -194,23 +193,6 @@
 						bindchange="onAddKeyboardChange"
 						bindprimary="onSaveBudgetItem"
 					/>
-			</view>
-		</view>
-	</view>
-
-	<view wx:if="{{ showParentPopup }}" class="popup-mask {{ parentPopupClosing ? 'is-leaving' : 'is-entering' }}" bindtap="onClosePopup">
-		<view class="popup-sheet" catchtap="noop">
-			<view class="popup-head">
-				<text class="popup-title">编辑一级分类</text>
-				<view class="popup-close" bindtap="onClosePopup"><image class="popup-close-icon" src="{{themeDisplay.icon('/pages/statics/close.svg', theme)}}" mode="aspectFit"/></view>
-			</view>
-			<view class="popup-content">
-				<view class="popup-item">
-					<text class="popup-label">一级分类名称</text>
-					<input placeholder-class="{{theme === 'dark' ? 'theme-placeholder-dark' : ''}}" class="popup-input" maxlength="20" value="{{ editingParentName }}" bindinput="onParentNameInput" />
-				</view>
-				<view class="parent-edit-hint">保存后会同步修改该分类下全部二级预算项的一级分类名称</view>
-				<view class="popup-copy-btn" bindtap="onSaveParentCategory">保存修改</view>
 			</view>
 		</view>
 	</view>
