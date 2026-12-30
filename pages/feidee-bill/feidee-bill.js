@@ -77,7 +77,7 @@ function buildCategorySections(list, collapsedMap) {
       catInitial: categoryInitial(s.name),
       catIconBg: pickUniqueCategoryBg(s.name, usedColors),
       items: (s.items || []).slice().sort((a, b) => Number(b.transaction_time || 0) - Number(a.transaction_time || 0)),
-      collapsed: Boolean(collapsedMap && collapsedMap[s.key]),
+      collapsed: collapsedMap[s.key] !== false,
     }))
     .sort((a, b) => b.total - a.total)
 
@@ -285,7 +285,7 @@ Page(themedPage({
     const key = e?.currentTarget?.dataset?.key
     if (!key) return
     const prev = this.data.collapsedMap || {}
-    const next = { ...prev, [key]: !prev[key] }
+    const next = { ...prev, [key]: prev[key] === false }
     const nextSections = (this.data.sections || []).map((s) =>
       s.key === key ? { ...s, collapsed: Boolean(next[key]) } : s,
     )

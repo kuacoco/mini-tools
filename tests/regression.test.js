@@ -209,7 +209,7 @@ test('首页权限与随手记卡片顺序保持不变', async () => {
   assert.equal(page.data.toolList.length, 4)
   allowed = true
   await page.onShow()
-  assert.deepEqual(plain(page.data.toolList.slice(0, 4).map((item) => item.title)), ['分类支出', '消费账单', '预算看板', '消费日历'])
+  assert.deepEqual(plain(page.data.toolList.slice(0, 4).map((item) => item.title)), ['消费账单', '预算看板', '分类支出', '消费日历'])
   assert.equal(page.data.showSpendingTools, true)
   assert.equal(page.data.toolList.length, 8)
   for (const item of page.data.toolList) {
@@ -311,6 +311,23 @@ test('同步为已有零支出预算补上分类 ID，只为有支出的分类�
     ['budget', 'bus', 0],
   ])
   assert.deepEqual(added.map(({ categoryId }) => categoryId), ['metro'])
+})
+
+test('消费账单分类默认收起，可独立展开和再次收起', async () => {
+  const page = loadPage('pages/feidee-bill/feidee-bill.js', {
+    '../../utils/budget-storage': { fetchFeideeTransactions: async () => ({
+      list: [{ category: '餐饮', amount: 10 }, { category: '交通', amount: 5 }],
+    }) },
+  })
+  page.onLoad({})
+  await page.loadTransactions()
+  const collapsed = () => plain(page.data.sections.map(section => section.collapsed))
+  const tap = () => page.onToggleCategory({ currentTarget: { dataset: { key: '餐饮' } } })
+  assert.deepEqual(collapsed(), [true, true])
+  tap()
+  assert.deepEqual(collapsed(), [false, true])
+  tap()
+  assert.deepEqual(collapsed(), [true, true])
 })
 
 test('消费账单快捷时段、跨年翻月和分类筛选保持一致', async () => {
